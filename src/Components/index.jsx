@@ -11,8 +11,8 @@ export { default as LineCamera} from  './LineCamera';
 
 // ----------- TOP SECTION ---------------------------------
 
-export { default as Logo } from         './TopSection/NavBar/Logo';
-export { default as NavButton } from    './TopSection/NavBar/NavButton';
+export { default as Logo } from         './topSection/NavBar/Logo';
+export { default as NavButton } from    './topSection/NavBar/NavButton';
 
 
 //------------- CONTENT ------------------------------------
