@@ -1,16 +1,12 @@
 //-------------------- 3D SCENE ------------------------------
-export { default as Earth } from       './Earth/index';
-export { default as RoomModel } from    './Room/PortfolioRoomArcade';
-export { default as Floor } from        './Floor/index';
-export { default as Environement } from './Environement/index';
+// The room, floor, lights and solar system are lazy loaded in App.js.
+// Don't re-export them here: it would pull them back into the main bundle.
 export { default as Camera } from       './Camera';
-export { default as ProjectsMesh} from  './ProjectsGrid/ProjectsMesh';
-export { default as SolarSystem} from  './SolarSystem';
-export { default as LineCamera} from  './LineCamera';
+export { default as CustomLoader} from  './CustomLoader';
 
 
 // ----------- TOP SECTION ---------------------------------
-
+// The folder is "topSection": Linux is case sensitive, Windows and macOS are not
 export { default as Logo } from         './topSection/NavBar/Logo';
 export { default as NavButton } from    './topSection/NavBar/NavButton';
 
@@ -18,8 +14,4 @@ export { default as NavButton } from    './topSection/NavBar/NavButton';
 //------------- CONTENT ------------------------------------
 export { default as Project} from       './ProjectsGrid/Project'; 
 export { default as HeaderFlow} from    './HeaderFlow';
-
-//------------- LOADER -------------------------------------
-export { default as Preloader} from    './Preloader';
-export { default as CustomLoader} from    './CustomLoader';
- 
+export { default as ErrorBoundary} from './ErrorBoundary';

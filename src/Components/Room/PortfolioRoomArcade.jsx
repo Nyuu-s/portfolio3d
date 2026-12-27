@@ -23,7 +23,11 @@ import {useLocation} from 'wouter'
 
 
 
-export function RoomModel(props) {
+// The Draco decoder is in public/draco: by default it is downloaded from Google servers,
+// and the room never loads if they can't be reached
+const DRACO_PATH = `${process.env.PUBLIC_URL}/draco/`
+
+export function RoomModel({containerRef}) {
   // VARIABLES & CONSTANTS 
  
   const group = useRef()
@@ -32,7 +36,7 @@ export function RoomModel(props) {
   const RocketCam = useRef()
   const miniLamp = useRef()
   const [rocketClick, setrocketClick] = useState(false)
-  const { nodes, materials, animations } = useGLTF(RoomFile)
+  const { nodes, materials, animations } = useGLTF(RoomFile, DRACO_PATH)
   const { actions } = useAnimations(animations, group)
   const PCvideo = useVideoTexture(ScreenTexture)
   const Arcadevideo = useVideoTexture(ArcadeScreenTexture)
@@ -106,9 +110,6 @@ export function RoomModel(props) {
           tl.pause()
      
           if((ambiantRef && ambiantRef.current)){
-            if(tl.isActive){
-              tl.kill()
-            }
               tl.to(ambiantRef.current, {intensity: 0.04}) 
       
               tl.to(dirLightRef.current.color, {r: 21/255, g:21/255, b:50/255}, '<')
@@ -181,7 +182,7 @@ export function RoomModel(props) {
       lerp.targetY = rotationY * 0.05
     }
     window.addEventListener('mousemove', onMove)
-    const el = props.containerRef.current
+    const el = containerRef.current
     
 
     let ctx = gsap.context(() => { 
@@ -247,22 +248,23 @@ export function RoomModel(props) {
        
     return () => {
       window.removeEventListener("mousemove", onMove)
-      ScrollTrigger.getAll().forEach((instance) => {
-        instance.kill();
-      });
-     
+      // Also kills the ScrollTriggers created in this context, and only them
       ctx.revert()
+      // The object under the cursor is gone, onPointerOut will not be called
+      document.body.style.cursor = 'default'
     }
   
  
 
-  }, [ props.containerRef, props.isReady, Rotlerp, lerp ])
+  }, [ containerRef, Rotlerp, lerp ])
 
   //BLENDER ANIMATION & VIDEO TEXTURE 
   useEffect(() => {
     PCScreen.current.material = new THREE.MeshBasicMaterial({map: ScreensState.pc})
     ArcadeScreen.current.material = new THREE.MeshBasicMaterial({map: ScreensState.arcade})
     actions['Cube.099Action.001']?.play()
+    const screens = [PCScreen.current.material, ArcadeScreen.current.material]
+    return () => screens.forEach((material) => material.dispose())
   }, [ScreensState,PCvideo, Arcadevideo, actions])
   
 
@@ -302,7 +304,7 @@ useFrame((state) => {
 
    
    
-    <group ref={group} {...props}  scale={0.21} position={[0,-1,0]} >
+    <group ref={group} scale={0.21} position={[0,-1,0]} >
 
       <group ref={scene} name="Scene"  >
       
@@ -342,17 +344,21 @@ useFrame((state) => {
         <mesh name="Rocketv2" ref={Rocket} castShadow receiveShadow geometry={nodes.Rocketv2.geometry} material={materials.Mat} position={[-4.26, 3.71, 0.68]} rotation={[Math.PI / 2, 0, -Math.PI / 4]} scale={0.005} 
           onClick={(e) => {
             RoomState === 'rocket' ? setRoomState('default') : setRoomState('rocket')
+            // Remove the hover color, the material is shared and would stay red
+            e.eventObject.material.emissive.set('black')
+            document.body.style.cursor = 'default';
             if(rocketClick)
               setrocketClick(false)
           }}
           onPointerOver={(e) => { 
-            e.eventObject.material.emissive = {r: 1, g:0, b:0}
+            if(RoomState === 'rocket') return
+            e.eventObject.material.emissive.set('red')
             document.body.style.cursor = 'pointer';
 
           
           } }
           onPointerOut={(e) => { 
-            e.eventObject.material.emissive = {r: 0, g:0, b:0}
+            e.eventObject.material.emissive.set('black')
             document.body.style.cursor = 'default';
           }}
         > 
@@ -521,7 +527,6 @@ useFrame((state) => {
               document.body.style.cursor = 'default'
             }}
             onClick={(e) => {
-              console.log(e);
               RoomState === 'tesseract' ? setRoomState('default') : setRoomState('tesseract') 
               
               
@@ -606,6 +611,6 @@ useFrame((state) => {
   )
 } 
 
-useGLTF.preload('/portfolio-room-arcade-v2.glb', true,true)
+useGLTF.preload(RoomFile, DRACO_PATH)
 
 export default RoomModel

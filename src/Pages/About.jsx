@@ -11,6 +11,7 @@ import bubble from '../assets/lotties/speech.json'
 function About({sectionRef, isScrollable, ...props}) {
   const HobbyTranslate = useTranslation('translation', {keyPrefix: 'About.hobbies'})
   const FormationTranslate = useTranslation('translation', {keyPrefix: 'About.formation'})
+  const {t} = useTranslation()
   const documentRef = useRef()
   const bubbleRef = useRef()
 
@@ -55,7 +56,7 @@ function About({sectionRef, isScrollable, ...props}) {
               onMouseLeave={() => documentRef.current.stop()} 
               onClick={() => props.changeSection('.CVSection') }
               className="bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2 px-4 border border-gray-400 rounded shadow mr-5 ">
-              <Lottie animationData={document} lottieRef={documentRef} autoplay={false}  />  Mon CV
+              <Lottie animationData={document} lottieRef={documentRef} autoplay={false}  />  {t('About.cvButton')}
             </button>
             <button 
             onMouseEnter={() => bubbleRef.current.play()}

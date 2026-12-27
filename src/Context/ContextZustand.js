@@ -10,6 +10,12 @@ const LANGUAGES = {
     english: "en"
 }
 
+// Saved choice first, then the language of the browser
+const defaultLang = () => (
+    window.localStorage.getItem('Lang') ||
+    (window.navigator.language?.startsWith('fr') ? LANGUAGES.french : LANGUAGES.english)
+)
+
 const useStore = create((set) => ({
 
     AmbiantLight: undefined,
@@ -19,7 +25,7 @@ const useStore = create((set) => ({
     setLights: (amblight, dirlight) => { set(() => ({AmbiantLight: amblight, DirLight: dirlight}))},
     ProjectsAnim: true,
     setProjectsAnim : (value) => {set(() => ({ProjectsAnim: value}))},
-    lang: window.localStorage.getItem('Lang') || LANGUAGES.english,
+    lang: defaultLang(),
     setLang: (str) => set(() => {
         localStorage.setItem('Lang', str)
         return {lang: str}

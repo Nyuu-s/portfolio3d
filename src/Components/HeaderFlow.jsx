@@ -77,11 +77,11 @@ function HeaderFlow({colorText1, colorText2, bgClassColor1, bgClassColor2, bgCla
   return (
     <>
     <div>
-        <div id="box" ref={Boxcontainer} className='flex'>    
-            <div id='inner'  style={theme.mode === 'dark' ? boxStyleDarkLeft : boxStyleLeft} className={innerBox }>
+        <div ref={Boxcontainer} className='flex'>    
+            <div aria-hidden style={theme.mode === 'dark' ? boxStyleDarkLeft : boxStyleLeft} className={innerBox }>
                 <span ref={boxElement} className='text-2xl mt-5 block box'>{text2}</span>  
             </div>
-            <div id='inner' style={theme.mode === 'dark' ? boxStyleDarkRight : boxStyleRight} className={innerBox + '' }> 
+            <div style={theme.mode === 'dark' ? boxStyleDarkRight : boxStyleRight} className={innerBox + '' }> 
                 <span  className='text-2xl mt-5 block boxy '>{text1}</span>
             </div>  
         </div>

@@ -38,10 +38,10 @@ const section = useCallback(
                 <h3 className='mb-10 text-xl '>{t('Contact.subtitle')}</h3>
                 <div className='flex  flex-col items-start'>
            
-                  <div className='flex   font-mono p-2'> <span className='mt-1 px-2'><BsFillTelephoneFill /></span> {t('Contact.tel')}</div>
-                  <div className='flex   font-mono  p-2'> <span className='mt-1 px-2'><MdOutlineAlternateEmail /></span> {t('Contact.email')}</div>
+                  <div className='flex   font-mono p-2'> <span className='mt-1 px-2'><BsFillTelephoneFill /></span> <a href={`tel:${t('Contact.tel').replace(/\s/g, '')}`}>{t('Contact.tel')}</a></div>
+                  <div className='flex   font-mono  p-2'> <span className='mt-1 px-2'><MdOutlineAlternateEmail /></span> <a href={`mailto:${t('Contact.email')}`}>{t('Contact.email')}</a></div>
                   <div className='flex   font-mono  p-2 text-blue-900 dark:text-cyan-300 hover:text-blue-600'> <span className='mt-1 px-2'><AiFillGithub /></span> <a target='_blank' rel="noreferrer" href={t('Contact.github')}>{t('Contact.github')}</a></div>
-                  <div className='flex   font-mono  p-2 text-blue-900 dark:text-cyan-300 hover:text-blue-600'> <span className='mt-1 px-2'><AiFillLinkedin /></span> <a target='_blank' rel="noreferrer" href={t('Contact.linkedin')}>{t('Contact.linkedin')}</a></div>
+                  <div className='flex   font-mono  p-2 text-blue-900 dark:text-cyan-300 hover:text-blue-600'> <span className='mt-1 px-2'><AiFillLinkedin /></span> <a target='_blank' rel="noreferrer" href={t('Contact.linkedin')}>{t('Contact.linkedin').replace('https://', '')}</a></div>
                 </div>
             </div>
          

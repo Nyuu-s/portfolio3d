@@ -17,15 +17,13 @@ import { Stars} from '@react-three/drei'
 
 
 
-function Earth({NormalizedMouse}) {
+function Earth() {
    
     var startAngle = -0.471239
     const earth = useRef()
     const atmos = useRef()
     const cloudsRef = useRef()
     const StarsRef = useRef()
-    // const [toggle, setToggle] = useState(false)
-    // const [Display, setDisplay] = useState(true)
 
    
 
@@ -49,28 +47,11 @@ function Earth({NormalizedMouse}) {
       }
     }, [])
 
-    // useEffect(() => {
-      
-    //   setToggle(() => ( location === '/projects' ? true : false))
-    //   setDisplay(() => ( location.includes('/projects/')  ? false : true))
-    // }, [location])
     
    
     useFrame(() => {
-      var groupRotation = earth.current.parent.rotation
-      // scene.children[0].rotateY
-     
-      //  cloudsRef.current.rotation.y = -elapsedTime / 20;
-      //  earth.current.rotation.y = -elapsedTime / 20;
        earth.current.rotateY(0.0004);
        cloudsRef.current.rotateY(0.0003);
-       gsap.to(groupRotation, {
-        x: NormalizedMouse.y * -0.5,
-        y: NormalizedMouse.x * 0.5,
-        duration: 2
-       })
-
-      
     });
     const [texture_earth, texture_clouds, texture_night ] = useLoader(TextureLoader, [EarthTexture, EarthCloudsMap, EarthNightMap])
     

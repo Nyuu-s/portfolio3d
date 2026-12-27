@@ -17,7 +17,7 @@ function Main(props) {
   }
   
   const {t } = useTranslation()
-  const time = useRef(gsap.timeline({paused: true}));
+  const time = useRef();
   const [Scrollable, setScrollable] = useState(scroll)
   const [ScrollArrow, setScrollArrow] = useState(ScrollDArrow)
   const main = useRef();
@@ -53,6 +53,9 @@ function Main(props) {
   
 useEffect(() => {
 
+  // Created here and not in useRef(): the argument of useRef is evaluated on every render
+  time.current = gsap.timeline({paused: true})
+
   //Animation for all 3 Section + Prevent intern Scrolling until Section animation is done.
   time.current
     .from(aboutRef.current, {xPercent: -100}).to(aboutRef.current, {borderTopRightRadius: 0, onUpdate: () => {
@@ -87,9 +90,7 @@ useEffect(() => {
 
   return () => {
     st.kill()
-
-  
-    
+    time.current.kill()
   }
 
 }, [])

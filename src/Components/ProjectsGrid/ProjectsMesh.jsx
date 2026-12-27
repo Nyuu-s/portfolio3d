@@ -31,17 +31,20 @@ const onLeave = (e, position, func) => {
     var z = 10 + helpers.defaultPosition.z
     for (let i = 0; i < Projects.length; i++) {
         
-        x =  i % 4 === 0 ? helpers.defaultPosition.x : x +3.5
-        y -= i % 4 === 0 ? 2.5 : 0
-        var rotY = x === helpers.defaultPosition.x ? -0.5 : x === helpers.defaultPosition.x+(3.5*3) ? 0.5 : 0 
-        var transZ = (x === helpers.defaultPosition.x || x === helpers.defaultPosition.x+(3.5*3)) ? z - 1  : z
+        const column = i % helpers.columns
+        x = helpers.defaultPosition.x + column * 3.5
+        y -= column === 0 ? 2.5 : 0
+        // With 4 columns, the outer ones are turned around the earth
+        const side = helpers.columns < 4 ? 0 : column === 0 ? -1 : column === helpers.columns - 1 ? 1 : 0
+        const rotY = side * 0.5
+        const transZ = side !== 0 ? z - 1 : z
         positions.push({x, y, z: transZ, rotationY: rotY})
 
 
         proj.push(
         <Plane  key={i} args={[3,2]}  position={[x, y, transZ]} rotation={[0,rotY,0]}
         onPointerOver={(e) =>{
-            e.object.material.color = {r: 0, g:0.2, b: 0, isColor: true}
+            e.object.material.color.setRGB(0, 0.2, 0)
             document.body.style.cursor = 'pointer'
             onEnter(e, positions[i]) 
             helpers.setMovable(true)
@@ -60,7 +63,7 @@ const onLeave = (e, position, func) => {
            
         }}
         onPointerLeave={(e) =>{
-            e.eventObject.material.color = {r: 15/255, g:15/255, b: 15/255, isColor: true}
+            e.eventObject.material.color.setRGB(15/255, 15/255, 15/255)
             document.body.style.cursor = 'default'
             onLeave(e, positions[i])
             helpers.setMovable(false)
@@ -76,7 +79,7 @@ const onLeave = (e, position, func) => {
             {/* Use Html from drei or make custom texture for each project and use it on plane */}
             
 
-            <Html occlude transform position={[0,0,0.1]} scale={0.8} pointerEvents='false'>
+            <Html occlude transform position={[0,0,0.1]} scale={0.8} pointerEvents='none'>
                 <div className='text-lg font-raleway w-30 h-30 text-[#bbb]'>{Projects[i].props.menuTitle}</div>
                 {helpers.CategoryMap[Projects[i].props.category][Projects[i].props.subCategory]}
             </Html>
@@ -98,7 +101,7 @@ function ProjectsMesh(props) {
  
     const projectsGroup = useRef()
 
-    const projects = setup(props.projectsArr, {setMovable, movable, setLocation, defaultPosition, CategoryMap})
+    const projects = setup(props.projectsArr, {setMovable, movable, setLocation, defaultPosition, CategoryMap, columns: props.columns})
 
 
 
@@ -121,7 +124,11 @@ function ProjectsMesh(props) {
         
         return () => {
             ctx.revert()
+            // The card under the cursor is gone, onPointerLeave will not be called
+            document.body.style.cursor = 'default'
         }
+        // Only on mount: setplayAnim(false) must not restart (and revert) the animation
+        // eslint-disable-next-line react-hooks/exhaustive-deps
       }, []) 
      
   return (

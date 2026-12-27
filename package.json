@@ -2,7 +2,7 @@
   "name": "react3d-portfolio",
   "version": "0.2.1",
   "private": true,
-  "homepage": "./",
+  "homepage": "/",
   "dependencies": {
     "@ashthornton/asscroll": "^2.0.11",
     "@react-spring/three": "^9.6.1",

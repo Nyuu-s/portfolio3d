@@ -5,12 +5,12 @@ const rescale = (lvl) => {
     gsap.to(".main-icon", { scale: lvl, ease: 'back' })
 }
 
-function Logo({icon, clickFunc}) {
+function Logo({icon, clickFunc, label, expanded}) {
   return (
-    <div onMouseOver={() => rescale(1.2)} onMouseLeave={()=>rescale(1)}  className=' main-icon z-50 hover:cursor-pointer ' onClick={clickFunc} >
+    <button type='button' aria-label={label} aria-expanded={expanded} onMouseOver={() => rescale(1.2)} onMouseLeave={()=>rescale(1)}  className='main-icon z-50 block' onClick={clickFunc} >
         {icon}
-    </div>
+    </button>
   )
 }
-// 
+
 export default Logo

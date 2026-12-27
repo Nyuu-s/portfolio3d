@@ -1,11 +1,9 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import { HeaderFlow } from '../Components'
 import { useCallback } from 'react'
 
-import { Document, Page, pdfjs } from 'react-pdf/dist/esm/entry.webpack5';
-import 'react-pdf/dist/esm/Page/TextLayer.css';
-import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
-pdfjs.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.js`;
+// The PDF reader is heavy, keep it out of the main bundle
+const PdfViewer = React.lazy(() => import('../Components/PdfViewer'))
 
 
 function CV({sectionRef, isScrollable}) {
@@ -32,7 +30,9 @@ const section = useCallback(
           
           <div >
             <div className='mt-10 p-2 hover:cursor-pointer cursor-default flex justify-center' onClick={() => window.open(process.env.PUBLIC_URL +'/EdgarCV.pdf', '_blank')}>
-              <Document file={process.env.PUBLIC_URL +'/EdgarCV.pdf'} renderMode='canvas' > <Page pageNumber={1}/> </Document>
+              <Suspense fallback={null}>
+                <PdfViewer file={process.env.PUBLIC_URL +'/EdgarCV.pdf'} />
+              </Suspense>
 
             </div>
           </div>

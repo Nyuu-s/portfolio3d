@@ -3,9 +3,12 @@
     "en": {
       "translation": {
         "Welcome": "Welcome!",
+        "Nav": {"menu": "Menu", "home": "Home", "language": "Passer en français", "theme": "Dark mode"},
+        "NotFound": {"title": "Lost in space", "text": "This page does not exist."},
         "About": {
           "section": "About me",
-          "intro": "<div>Hi, my name is Edgar, I am 23 years old and I am an application developer. I have been passionate about computer science since I was young and especially about video games. My goal is to work in the video game industry as a gameplay developer or as an engine developer.\n",
+          "cvButton": "My CV",
+          "intro": "<div>Hi, my name is Edgar, I am 23 years old and I am an application developer. I have been passionate about computer science since I was young and especially about video games. My goal is to work in the video game industry as a gameplay developer or as an engine developer.</div>",
           "hobbies": {
             "title": "II) My interests",
             "progTitle": "Programming",
@@ -34,11 +37,12 @@
           "tel": "+33 6 21 54 48 35",
           "email": "edgar.jacquemoud99@gmail.com",
           "github": "https://github.com/Nyuu-s",
-          "linkedin": "www.linkedin.com/in/edgargamedev"
+          "linkedin": "https://www.linkedin.com/in/edgargamedev"
           
         },
         "Projects": {
           "section": "Projects",
+          "back": "Back to projects",
           "lang" : "Technologies: ",
           "status" :{
             "on": "In progress..",
@@ -115,15 +119,15 @@
             },
             "9": {
               "title": "Inpainting",
-              "menuTitle": "Inpainting",
+              "menutitle": "Inpainting",
               "shortDesc": "A university project consisting of an application that performs image reconstruction.",
-              "desc": "Our university project, done with a classmate, aims to develop an application that can take an image as input and select the areas to be repainted in order to reconstruct or erase elements of the image. Our initial approach is to calculate the average of the surrounding pixels. We also discovered another method called Fast Marching Method (FMM) that promises significantly better results while remaining performant, but we didn't have time to implement it. To select an area to paint, just click on a pixel of the image and change the sensitivity, that is, the color variance detection, using the mouse wheel."
+              "desc": "<div>Our university project, done with a classmate, aims to develop an application that can take an image as input and select the areas to be repainted in order to reconstruct or erase elements of the image. Our initial approach is to calculate the average of the surrounding pixels. We also discovered another method called Fast Marching Method (FMM) that promises significantly better results while remaining performant, but we didn't have time to implement it. To select an area to paint, just click on a pixel of the image and change the sensitivity, that is, the color variance detection, using the mouse wheel.</div>"
             },
             "10": {
               "title": "Espelyet",
-              "menuTitle": "Espelyet",
+              "menutitle": "Espelyet",
               "shortDesc": "A database project listing all web accessibility criteria.",
-              "desc": "During my final internship, I developed a project aimed at preparing the development of an accessible website producing CMS. To do this, I created an application with a database that includes all accessibility criteria and an API that will allow this future CMS to request validations or recommendations regarding the user's ongoing production. Unfortunately, due to the nature of the project, I cannot show anything here."
+              "desc": "<div>During my final internship, I developed a project aimed at preparing the development of an accessible website producing CMS. To do this, I created an application with a database that includes all accessibility criteria and an API that will allow this future CMS to request validations or recommendations regarding the user's ongoing production. Unfortunately, due to the nature of the project, I cannot show anything here.</div>"
             },
             "11": {
               "moreInfo": [
@@ -135,11 +139,11 @@
                 "Different fixes for the mobile version"
 
               ],
-              "moreInfoSubTitle": "Here's what's coming up next!",
+              "moreInfoSubTitle": "<div>Here's what's coming up next!</div>",
               "title": "Portfolio",
-              "menuTitle": "Portfolio",
+              "menutitle": "Portfolio",
               "shortDesc": "My 3D Portfolio",
-              "desc": "A portfolio created with React and Three.js allowing me to learn about the functioning of WebGL while highlighting my other projects."
+              "desc": "<div>A portfolio created with React and Three.js allowing me to learn about the functioning of WebGL while highlighting my other projects.</div>"
             },
             "12": {
               "title": "ULearning1",
@@ -164,14 +168,17 @@
       "fr": {
         "translation": {
           "Welcome": "Bienvenue !",
+          "Nav": {"menu": "Menu", "home": "Accueil", "language": "Switch to English", "theme": "Mode sombre"},
+          "NotFound": {"title": "Perdu dans l'espace", "text": "Cette page n'existe pas."},
           "About" : {
             "section": "A propos de moi",
-            "intro": "<div>Salut, je m'appelle Edgar, j'ai 23 ans et je suis développeur d'applications. Je suis passionné d'informatique depuis tout jeune et notamment de jeux vidéo. Mon objectif est de travailler dans le domaine du jeu vidéo en tant que développeur gameplay ou en tant que développeur moteur.\n ",
+            "cvButton": "Mon CV",
+            "intro": "<div>Salut, je m'appelle Edgar, j'ai 23 ans et je suis développeur d'applications. Je suis passionné d'informatique depuis tout jeune et notamment de jeux vidéo. Mon objectif est de travailler dans le domaine du jeu vidéo en tant que développeur gameplay ou en tant que développeur moteur.</div>",
             "hobbies": {
               "title": "II) Mes centres d'intérêts",
               "progTitle": "Programmation",
               "sciencesTitle": "Sciences",
-              "prog": "Parmi les activités que j'apprécie la programmation détient la médaille d'or, j'aime apprendre de nouveaux languages et renforcer mes compétences dans ceux que je connais déjà. Pour moi, la programmation consiste en une série de défis et d'énigmes à résoudre. J'aime particulièrement trouver des solutions à des problèmes complexes.",
+              "prog": "Parmi les activités que j'apprécie la programmation détient la médaille d'or, j'aime apprendre de nouveaux langages et renforcer mes compétences dans ceux que je connais déjà. Pour moi, la programmation consiste en une série de défis et d'énigmes à résoudre. J'aime particulièrement trouver des solutions à des problèmes complexes.",
               "sciences": "Je suis absolument émerveillé par les sciences qui représentent pour moi le salut de l'humanité ;). Les domaines que j'affectionne le plus, même si parfois cela dépasse de loin mes compétences sont dans un premier temps l'astronomie et tout ce qui concerne l'espace et l'infiniment grand. Dans un second temps j'aime les neurosciences et tout ce qui concernent la compréhension du cerveau humain et de la numérisation de la conscience / esprit. Et enfin je m'intéresse également à la physique quantique qui joue un rôle majeur dans l'infiniment grand et qui contient tellement de mystères.",
               "learning": "J'aime beaucoup apprendre de nouvelles choses sur des sujets variés mais je reste humain avant tout alors oui j'aime aussi jouer aux jeux vidéo, regarder des films et des series et lire des mangas !"
             },
@@ -197,12 +204,13 @@
             "tel": "+33 6 21 54 48 35",
             "email": "edgar.jacquemoud99@gmail.com",
             "github": "https://github.com/Nyuu-s",
-            "linkedin": "www.linkedin.com/in/edgargamedev"
+            "linkedin": "https://www.linkedin.com/in/edgargamedev"
             
           },
           "Projects": {
             "section": "Projets",
-            "lang" : "Tecnologies: ",
+            "back": "Retour aux projets",
+            "lang" : "Technologies: ",
             "status" :{
               "on": "En cours..",
               "off": "Annulé !",
@@ -230,8 +238,8 @@
           
               "title" :"Code en Coop",
               "menutitle": "Code en Coop",
-              "shortDesc" :"Un mode Minecraft fait avec un ami",
-              "desc": "<div> L'objectif était de découvrir comment fonctionnent les mods de Minecraft tout en travaillant en équipe, malheureusement les études nous ont éloignées mon ami et moi et donc le projet est donc en pause.</div>"
+              "shortDesc" :"Un mod Minecraft fait avec un ami",
+              "desc": "<div> L'objectif était de découvrir comment fonctionnent les mods de Minecraft tout en travaillant en équipe, malheureusement les études nous ont éloignés mon ami et moi et le projet est donc en pause.</div>"
             },
             "2": {
               "title" :"Opengl base",
@@ -287,15 +295,15 @@
               "title" :"Espelyet",
               "menutitle" :"Espelyet",
               "shortDesc" :"Un projet de base de données recensant tous les critères d'accessibilité du web",
-              "desc": "<div>Pendant mon stage de fin d'étude, j'ai réalisé un projet visant à préparer le développement d'un CMS produisant des sites accessibles. Pour ce faire, j'ai créé une application avec une base de données comprenant tous les critères d'accessibilité et une API qui permettra à ce futur CMS de demander des validations ou des recommandations concernant la production en cours d'un utilisateur. Malheureusement, en raison de la nature du projet, je ne peux pas montrer quoi que ce soit ici. "
+              "desc": "<div>Pendant mon stage de fin d'étude, j'ai réalisé un projet visant à préparer le développement d'un CMS produisant des sites accessibles. Pour ce faire, j'ai créé une application avec une base de données comprenant tous les critères d'accessibilité et une API qui permettra à ce futur CMS de demander des validations ou des recommandations concernant la production en cours d'un utilisateur. Malheureusement, en raison de la nature du projet, je ne peux pas montrer quoi que ce soit ici.</div>"
             },
             "11": {
-              "moreinfo": ["SmoothScrolling", "Plus d'interactions avec la pièce. (dont des petits jeux !)","Effets de transitions entre les scènes", "Amélioration de l'UI", "Complétion des projets", "Différents fixs pour la version mobile"],
+              "moreInfo": ["SmoothScrolling", "Plus d'interactions avec la pièce. (dont des petits jeux !)","Effets de transitions entre les scènes", "Amélioration de l'UI", "Complétion des projets", "Différents fixs pour la version mobile"],
               "moreInfoSubTitle": "<div>Voici ce qui arrivera prochainement ! </div>",
               "title" :"Portfolio",
               "menutitle" :"Portfolio",
               "shortDesc" :"Mon Portfolio en 3D",
-              "desc": "<div> Un portfolio créer avec react et Three.js permettant d'apprendre le fonctionnement de WebGL tout en mettant en valeurs mes autres projets. </div> "
+              "desc": "<div> Un portfolio créé avec react et Three.js permettant d'apprendre le fonctionnement de WebGL tout en mettant en valeurs mes autres projets. </div> "
             },
             "12": {
               "title" :"ULearning1",

@@ -1,6 +1,8 @@
 import { Project } from "../Components";
 import {Trans, Translation  } from 'react-i18next'
 
+const asset = (path) => process.env.PUBLIC_URL + path
+
 
 
 
@@ -23,7 +25,7 @@ export const Projects = [
        <div >
            
                <Trans components={{"div": <div className="ml-5"></div>}}>Projects.2.desc</Trans>
-               <img className="mx-auto w-1/2 mt-10" src='/images/pj_0_openglbase.jpg'alt="capture ecran scene 3d" />
+               <img className="mx-auto w-1/2 mt-10" src={asset('/images/pj_0_openglbase.jpg')} alt="capture ecran scene 3d" />
           
        </div>
    </Project>,
@@ -34,9 +36,9 @@ export const Projects = [
     <div>
     <div>
         <Trans components={{"div": <div className="ml-5"></div>}}>Projects.3.desc</Trans>
-        <img className="mx-auto w-1/2 mt-10" src='/images/pj_0_animelist.jpg' alt="capture ecran liste de serie" />
+        <img className="mx-auto w-1/2 mt-10" src={asset('/images/pj_0_animelist.jpg')} alt="capture ecran liste de serie" />
         <Trans components={{"div": <div className="ml-5 my-5"></div>}}>Projects.3.desc2</Trans>
-        <img className="mx-auto w-1/2 mt-10" src='/images/pj_1_animelist.jpg' alt="capture ecran liste de serie" />
+        <img className="mx-auto w-1/2 mt-10" src={asset('/images/pj_1_animelist.jpg')} alt="capture ecran liste de serie" />
 
     </div>
     </div>
@@ -59,7 +61,7 @@ export const Projects = [
     <div>
     <div>
         <Trans components={{"div": <div className="ml-5"></div>}}>Projects.5.desc</Trans>
-        <video className="my-5 mx-auto" autoPlay={true} loop={true} src='/videos/pj_0_labyjs.mp4'></video>
+        <video className="my-5 mx-auto" autoPlay muted playsInline loop src={asset('/videos/pj_0_labyjs.mp4')} ></video>
 
 
     </div>
@@ -84,7 +86,7 @@ export const Projects = [
         <div>
         <div>
             <Trans components={{"div": <div className="ml-5"></div>}}>Projects.7.desc</Trans>
-            <img className="mx-auto w-1/2 mt-10" src='/images/pj_0_imagehdr.jpg' alt="poster fonctionnement hdr" />
+            <img className="mx-auto w-1/2 mt-10" src={asset('/images/pj_0_imagehdr.jpg')} alt="poster fonctionnement hdr" />
             
     
         </div>
@@ -110,7 +112,7 @@ export const Projects = [
         <div>
         <div>
             <Trans components={{"div": <div className="ml-5"></div>}}>Projects.9.desc</Trans>
-            <video className="my-5 mx-auto w-2/3" autoPlay={true} loop={true} src='/videos/pj_0_inpainting.mp4'></video>
+            <video className="my-5 mx-auto w-2/3" autoPlay muted playsInline loop src={asset('/videos/pj_0_inpainting.mp4')} ></video>
             {/* <img className="mx-auto w-1/2 mt-10" src="" alt="capture d'ecran" /> */}
     
         </div>
@@ -141,7 +143,7 @@ export const Projects = [
                     <ul className="ml-5">
                         <Translation>
                                 {
-                                    (t) => t('Projects.11.moreinfo', {returnObjects: true}).map((item, i) => (<li key={i} className='p-2'>{item}</li>))
+                                    (t) => t('Projects.11.moreInfo', {returnObjects: true}).map((item, i) => (<li key={i} className='p-2'>{item}</li>))
                                 }
                         </Translation>
                     </ul>
@@ -155,23 +157,23 @@ export const Projects = [
             <div>
                 <Trans components={{"div": <div className="ml-5"></div>}}>Projects.12.desc</Trans>
                 <Trans components={{"div": <div className="ml-5 my-2"></div>}}>Projects.12.section1</Trans>
-                    <video className="my-5 mx-auto" width={1000} height={2000} autoPlay={false} controls={true} loop={true} src='/videos/PJ12/StartGame.mp4'></video>
-                    <video className="my-5 mx-auto" width={1000} height={2000} autoPlay={false} controls={true} loop={true} src='/videos/PJ12/WeaponCombat.mp4'></video>
-                    <video className="my-5 mx-auto" width={1000} height={2000} autoPlay={false} controls={true} loop={true} src='/videos/PJ12/WeaponMovement.mp4'></video>
+                    <video className="my-5 mx-auto" width={1000} height={2000} controls preload='metadata' playsInline loop src={asset('/videos/PJ12/StartGame.mp4')} ></video>
+                    <video className="my-5 mx-auto" width={1000} height={2000} controls preload='metadata' playsInline loop src={asset('/videos/PJ12/WeaponCombat.mp4')} ></video>
+                    <video className="my-5 mx-auto" width={1000} height={2000} controls preload='metadata' playsInline loop src={asset('/videos/PJ12/WeaponMovement.mp4')} ></video>
                 <Trans components={{"div": <div className="ml-5"></div>}}>Projects.12.section2</Trans>
-                    <video className="my-5 mx-auto" width={1000} height={2000} autoPlay={false} controls={true} loop={true} src='/videos/PJ12/EnemyType2.mp4'></video>
-                    <video className="my-5 mx-auto" width={1000} height={2000} autoPlay={false} controls={true} loop={true} src='/videos/PJ12/PlayerDeath.mp4'></video>
+                    <video className="my-5 mx-auto" width={1000} height={2000} controls preload='metadata' playsInline loop src={asset('/videos/PJ12/EnemyType2.mp4')} ></video>
+                    <video className="my-5 mx-auto" width={1000} height={2000} controls preload='metadata' playsInline loop src={asset('/videos/PJ12/PlayerDeath.mp4')} ></video>
                 <Trans components={{"div": <div className="ml-5"></div>}}>Projects.12.section3</Trans>
-                    <video className="my-5 mx-auto" width={1000} height={2000} autoPlay={false} controls={true} loop={true} src='/videos/PJ12/PickUps_1.mp4'></video>
-                    <video className="my-5 mx-auto" width={1000} height={2000} autoPlay={false} controls={true} loop={true} src='/videos/PJ12/PickUps_2.mp4'></video>
-                    <video className="my-5 mx-auto" width={1000} height={2000} autoPlay={false} controls={true} loop={true} src='/videos/PJ12/PickUps_3.mp4'></video>
+                    <video className="my-5 mx-auto" width={1000} height={2000} controls preload='metadata' playsInline loop src={asset('/videos/PJ12/PickUps_1.mp4')} ></video>
+                    <video className="my-5 mx-auto" width={1000} height={2000} controls preload='metadata' playsInline loop src={asset('/videos/PJ12/PickUps_2.mp4')} ></video>
+                    <video className="my-5 mx-auto" width={1000} height={2000} controls preload='metadata' playsInline loop src={asset('/videos/PJ12/PickUps_3.mp4')} ></video>
                 <Trans components={{"div": <div className="ml-5"></div>}}>Projects.12.section4</Trans>
-                    <video className="my-5 mx-auto" width={1000} height={2000} autoPlay={false} controls={true} loop={true} src='/videos/PJ12/Feet_IK.mp4'></video>
-                    <video className="my-5 mx-auto" width={1000} height={2000} autoPlay={false} controls={true} loop={true} src='/videos/PJ12/OutOfMap.mp4'></video>
+                    <video className="my-5 mx-auto" width={1000} height={2000} controls preload='metadata' playsInline loop src={asset('/videos/PJ12/Feet_IK.mp4')} ></video>
+                    <video className="my-5 mx-auto" width={1000} height={2000} controls preload='metadata' playsInline loop src={asset('/videos/PJ12/OutOfMap.mp4')} ></video>
                 <Trans components={{"div": <div className="ml-5"></div>}}>Projects.12.section5</Trans>
-                    <video className="my-5 mx-auto" width={1000} height={2000} autoPlay={false} controls={true} loop={true} src='/videos/PJ12/EnemyChase.mp4'></video>
-                    <video className="my-5 mx-auto" width={1000} height={2000} autoPlay={false} controls={true} loop={true} src='/videos/PJ12/BossFight_1.mp4'></video>
-                    <video className="my-5 mx-auto" width={1000} height={2000} autoPlay={false} controls={true} loop={true} src='/videos/PJ12/EndGame.mp4'></video>
+                    <video className="my-5 mx-auto" width={1000} height={2000} controls preload='metadata' playsInline loop src={asset('/videos/PJ12/EnemyChase.mp4')} ></video>
+                    <video className="my-5 mx-auto" width={1000} height={2000} controls preload='metadata' playsInline loop src={asset('/videos/PJ12/BossFight_1.mp4')} ></video>
+                    <video className="my-5 mx-auto" width={1000} height={2000} controls preload='metadata' playsInline loop src={asset('/videos/PJ12/EndGame.mp4')} ></video>
 
                 {/* <img className="mx-auto w-1/2 mt-10" src="" alt="capture d'ecran" /> */}
         

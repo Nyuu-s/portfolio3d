@@ -4,13 +4,10 @@ import Lottie from "lottie-react";
 import inf from '../assets/lotties/infinity.json'
 
 function CustomLoader() {
-    const { active, progress, errors, item, loaded, total } = useProgress()
+  const progress = useProgress((state) => state.progress)
  
   return (
- 
    <Html className='w-screen h-screen  bg-black' center>
-
-   
      <div className='text-slate-400 flex flex-col justify-center items-center h-full '> 
       <div className='w-1/4'>
         <Lottie animationData={inf} size={50}/>

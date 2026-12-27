@@ -48,7 +48,6 @@ function Environement() {
         ref={dirLight}
         castShadow
         
-        shadowCameraFar
         shadow-camera-far={20}
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
