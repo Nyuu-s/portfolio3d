@@ -11,7 +11,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useFrame, useThree,  } from '@react-three/fiber' 
 import * as THREE from 'three'
 import useStore from '../../Context/ContextZustand'
-import { RoughEase } from 'gsap/EasePack'
 
 // TEXTURES
 import ScreenTexture from "../../assets/textures/screen_video.mp4"
@@ -54,6 +53,8 @@ export function RoomModel({containerRef}) {
   const [RoomState, setRoomState] = useState('default')
   const [ScreensState, setScreensState] = useState({pc: PCvideo, arcade: Arcadevideo})
   const [, setLocation] = useLocation();
+  // Set by visitors in their system settings
+  const calmMotion = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches, [])
   let Theme = useTheme()
   const ambiantRef = useStore(state => state.AmbiantLight)
   const dirLightRef = useStore(state => state.DirLight)
@@ -113,11 +114,11 @@ export function RoomModel({containerRef}) {
               tl.to(ambiantRef.current, {intensity: 0.04}) 
       
               tl.to(dirLightRef.current.color, {r: 21/255, g:21/255, b:50/255}, '<')
-              tl.to(miniLamp.current.color, {r: 1, g:0.5, b:0.4, onComplete: () => {setScreensState({pc:PCNoise, arcade:ArcadeNoise})}}, '<') 
-              tl.to(miniLamp.current, 2, { power: 0, ease:RoughEase.ease.config({  strength: 1, points: 30, randomize: true, clamp: false}),  repeat:21 , yoyo: true });
-              // tl.to(ambiantRef.current.color, {r:1, g:0, b:0, repeat:11, yoyo: true}, '<')
-              
-              tl.to(Tesseract.current.scale, {x: 2, y: 2, z: 2, duration:0.5, repeat:51, yoyo: true}, "<")
+              tl.to(miniLamp.current.color, {r: 1, g:0.5, b:0.4, onComplete: () => {if(!calmMotion) setScreensState({pc:PCNoise, arcade:ArcadeNoise})}}, '<') 
+              // Slow and partial pulse: fast flashes can trigger seizures (WCAG 2.3.1, 3 per second at most)
+              tl.to(miniLamp.current, {intensity: calmMotion ? 1 : 0.35, duration: 2, ease: 'sine.inOut', repeat: 21, yoyo: true})
+              if(!calmMotion)
+                tl.to(Tesseract.current.scale, {x: 2, y: 2, z: 2, duration: 1, ease: 'sine.inOut', repeat: 25, yoyo: true}, "<")
               tl.play()
             }
 
@@ -171,7 +172,7 @@ export function RoomModel({containerRef}) {
       ctx.revert()
     }
      
-  }, [RoomState, ArcadeNoise, setLocation, Arcadevideo, PCNoise, PCvideo, ambiantRef, dirLightRef])
+  }, [RoomState, ArcadeNoise, setLocation, Arcadevideo, PCNoise, PCvideo, ambiantRef, dirLightRef, calmMotion])
   
 
   useEffect(() => {
@@ -289,9 +290,9 @@ useFrame((state) => {
   if(GearsRotation.status){
     bigGear.current.rotateY(GearsRotation.direction ? -0.01 : 0.01) 
   }
-  if(RoomState === 'tesseract'){
+  if(RoomState === 'tesseract' && !calmMotion){
     const t = state.clock.getElapsedTime() 
-    Tesseract.current.rotation.y = 10 * t
+    Tesseract.current.rotation.y = 3 * t
   }
   return null
 }) 
