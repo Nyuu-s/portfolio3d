@@ -8,7 +8,7 @@
         "About": {
           "section": "About me",
           "cvButton": "My CV",
-          "intro": "<div>Hi, my name is Edgar, I am 23 years old and I am an application developer. I have been passionate about computer science since I was young and especially about video games. My goal is to work in the video game industry as a gameplay developer or as an engine developer.</div>",
+          "intro": "<div>Hi, my name is Edgar, I am {{age}} years old and I am an application developer. I have been passionate about computer science since I was young and especially about video games. My goal is to work in the video game industry as a gameplay developer or as an engine developer.</div>",
           "hobbies": {
             "title": "II) My interests",
             "progTitle": "Programming",
@@ -173,7 +173,7 @@
           "About" : {
             "section": "A propos de moi",
             "cvButton": "Mon CV",
-            "intro": "<div>Salut, je m'appelle Edgar, j'ai 23 ans et je suis développeur d'applications. Je suis passionné d'informatique depuis tout jeune et notamment de jeux vidéo. Mon objectif est de travailler dans le domaine du jeu vidéo en tant que développeur gameplay ou en tant que développeur moteur.</div>",
+            "intro": "<div>Salut, je m'appelle Edgar, j'ai {{age}} ans et je suis développeur d'applications. Je suis passionné d'informatique depuis tout jeune et notamment de jeux vidéo. Mon objectif est de travailler dans le domaine du jeu vidéo en tant que développeur gameplay ou en tant que développeur moteur.</div>",
             "hobbies": {
               "title": "II) Mes centres d'intérêts",
               "progTitle": "Programmation",

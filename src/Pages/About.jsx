@@ -3,6 +3,7 @@ import { HeaderFlow } from '../Components'
 import { useCallback } from 'react'
 import { useTranslation, Trans } from 'react-i18next'
 import Lottie from "lottie-react";
+import { getAge } from '../data/age'
 import document from '../assets/lotties/document.json'
 import bubble from '../assets/lotties/speech.json'
 
@@ -35,7 +36,7 @@ function About({sectionRef, isScrollable, ...props}) {
         
         <div className='dark:text-white'>
           <div className='m-5 text-lg'>
-            <Trans components={{div: <div />}}>About.intro</Trans>
+            <Trans components={{div: <div />}} values={{age: getAge()}}>About.intro</Trans>
           </div>
          
             <h3 className='text-xl font-bold my-5'>{FormationTranslate.t('title')}</h3> 
