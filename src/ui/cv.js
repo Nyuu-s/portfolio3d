@@ -3,8 +3,8 @@ import { watch } from '../store'
 
 // Files in public/, one for each language
 const FILES = {
-  en: '/EdgarCV.pdf',
-  fr: '/EdgarCV.pdf',
+  en: '/cv_en.pdf',
+  fr: '/cv_fr.pdf',
 }
 
 const MAX_WIDTH = 595 // width of an A4 page in a PDF
