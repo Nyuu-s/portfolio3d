@@ -5,9 +5,9 @@ import vertexShader from '../../shaders/vertex.js'
 import atmosVertexShader from '../../shaders/atmosVertex'
 import fragmentShader from '../../shaders/fragment.js'
 import atmosFragmentShader from '../../shaders/atmosFragment'
-import EarthTexture from '../../assets/textures/8k_earth_daymap.jpg'
-import EarthCloudsMap from "../../assets/textures/8k_earth_clouds.jpg";
-import EarthNightMap from "../../assets/textures/8k_earth_nightmap.jpg";
+import EarthTexture from '../../assets/textures/4k_earth_daymap.jpg'
+import EarthCloudsMap from "../../assets/textures/4k_earth_clouds.jpg";
+import EarthNightMap from "../../assets/textures/4k_earth_nightmap.jpg";
 
 import { useFrame, useLoader } from '@react-three/fiber'
 import { TextureLoader  } from 'three'

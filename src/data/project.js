@@ -110,7 +110,7 @@ export const Projects = [
         <div>
         <div>
             <Trans components={{"div": <div className="ml-5"></div>}}>Projects.9.desc</Trans>
-            <video className="my-5 mx-auto w-2/3" autoPlay={true} loop={true} src='/videos/pj_0_inpainting.mov'></video>
+            <video className="my-5 mx-auto w-2/3" autoPlay={true} loop={true} src='/videos/pj_0_inpainting.mp4'></video>
             {/* <img className="mx-auto w-1/2 mt-10" src="" alt="capture d'ecran" /> */}
     
         </div>
