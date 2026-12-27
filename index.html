@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000005" />
+    <meta name="description" content="Edgar Jacquemoud's 3D portfolio: games, engines and applications, made with Three.js." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Edgar Jacquemoud - Portfolio" />
+    <meta property="og:description" content="Games, engines and applications in an interactive 3D room." />
+    <title>Edgar Jacquemoud - Portfolio</title>
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <!--
+    Texts are in src/translations.json. src/i18n.js fills the elements with:
+      data-t="key"        the text
+      data-t-html="key"   the text, with its html tags
+      data-t-label="key"  the name of a button that only has an icon
+  -->
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+
+    <div id="app" class="w-screen h-screen fixed font-raleway">
+      <canvas id="scene" class="absolute inset-0 w-full h-full -z-10"></canvas>
+
+      <div id="page" class="w-full h-full overflow-y-auto scrollbar-hide">
+
+        <!-- MENU -->
+        <header id="menu" class="fixed w-full top-0 z-20">
+          <div class="menu-background flex flex-col sm:flex-row w-full h-16">
+            <div class="sm:ml-5 ml-10 z-20 mt-8">
+              <button id="menu-button" type="button" class="block" aria-expanded="false" data-t-label="Nav.menu">
+                <svg class="w-[25px] h-[25px]"><use href="/icons.svg#menu" /></svg>
+              </button>
+            </div>
+            <nav id="menu-items" class="menu-background flex flex-col sm:flex-row gap-8 w-full pl-3 pt-5 font-bold text-2xl">
+              <div class="menu-item"><button data-go="/" data-t-label="Nav.home"><svg class="w-[35px] h-[35px]"><use href="/icons.svg#home" /></svg></button></div>
+              <div class="menu-item"><button data-go="/" data-section="about" data-t="About.section"></button></div>
+              <div class="menu-item"><button data-go="/projects" data-t="Projects.section"></button></div>
+              <div class="menu-item"><button data-go="/" data-section="cv">CV</button></div>
+              <div class="menu-item"><button data-go="/" data-section="contact" data-t="Contact.section"></button></div>
+              <div class="menu-item"><button id="language" data-t-label="Nav.language"><img width="35" height="35" alt="" /></button></div>
+              <div class="flex mr-5 items-center py-5">
+                <svg class="w-5 h-5"><use href="/icons.svg#bulb" /></svg>
+                <button id="theme" role="switch" data-t-label="Nav.theme" class="group relative w-[56px] h-7 dark:bg-[#0D0D21] bg-[#522263] rounded-full mx-4 shadow-lg">
+                  <span class="absolute top-1 left-[6px] dark:left-[28px] rounded-full w-5 h-5 bg-[#904F87] dark:bg-white transition-all group-hover:scale-90"></span>
+                </button>
+                <svg class="w-5 h-5"><use href="/icons.svg#bulb-off" /></svg>
+              </div>
+            </nav>
+          </div>
+        </header>
+
+        <!-- HOME: the clicks go through it to the 3D room, except on the panels -->
+        <main id="home" class="relative pointer-events-none" hidden>
+          <section class="w-screen h-screen">
+            <div class="relative h-full w-[calc(100%_-_120px)] mx-auto max-w-[972px] sm:max-w-[1100px]">
+              <h1 class="absolute left-0 top-[20%] text-4xl font-bold dark:text-[#87B1C6] text-main-dark" data-t="Welcome"></h1>
+            </div>
+          </section>
+
+          <div class="relative w-full h-full">
+            <!-- The room moves to the right while this empty space is scrolled -->
+            <div id="spacer" class="h-[2000px] w-full"></div>
+
+            <div id="panels" class="relative sm:w-1/2 w-full h-screen overflow-hidden">
+              <section id="about" class="panel rounded-tr-[500px] dark:bg-[#161640] bg-white">
+                <div class="panel-bar"></div>
+                <div class="mt-24">
+                  <h2 class="flow flow-left"><span class="flow-side" aria-hidden="true"><span data-t="About.section"></span></span><span class="flow-side"><span data-t="About.section"></span></span></h2>
+                  <div class="dark:text-white">
+                    <div class="m-5 text-lg" data-t-html="About.intro"></div>
+                    <h3 class="text-xl font-bold my-5" data-t="About.formation.title"></h3>
+                    <p class="my-2" data-t="About.formation.motivation"></p>
+                    <p data-t="About.formation.journey"></p>
+
+                    <h3 class="text-xl font-bold my-5" data-t="About.hobbies.title"></h3>
+                    <h4 class="text-lg font-bold my-2" data-t="About.hobbies.progTitle"></h4>
+                    <p data-t="About.hobbies.prog"></p>
+                    <h4 class="text-lg font-bold mb-2 mt-5" data-t="About.hobbies.sciencesTitle"></h4>
+                    <p class="my-2" data-t="About.hobbies.sciences"></p>
+                    <p data-t="About.hobbies.learning"></p>
+
+                    <div class="w-full h-80 text-center mt-10">
+                      <button class="card-button mr-5" data-go="/" data-section="cv"><span data-lottie="document"></span><span data-t="About.cvButton"></span></button>
+                      <button class="card-button" data-go="/" data-section="contact"><span data-lottie="speech"></span><span data-t="Contact.section"></span></button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section id="cv" class="panel rounded-tr-[450px] dark:bg-[#2D2D6C] bg-[#eeeeee]">
+                <div class="panel-bar"></div>
+                <div class="mt-24">
+                  <h2 class="flow flow-left"><span class="flow-side" aria-hidden="true"><span>CV</span></span><span class="flow-side"><span>CV</span></span></h2>
+                  <a id="cv-link" class="block mt-10 p-2" target="_blank" aria-label="CV (PDF)"><canvas class="mx-auto max-w-full"></canvas></a>
+                </div>
+              </section>
+
+              <section id="contact" class="panel rounded-br-[450px] dark:bg-[#161640] bg-white">
+                <div class="panel-bar"></div>
+                <div class="mt-24">
+                  <h2 class="flow flow-right"><span class="flow-side"><span data-t="Contact.title1"></span></span><span class="flow-side"><span data-t="Contact.title2"></span></span></h2>
+                  <div class="my-10">
+                    <p class="mb-10 text-xl" data-t="Contact.subtitle"></p>
+                    <ul class="font-mono">
+                      <li class="contact"><svg><use href="/icons.svg#phone" /></svg><a href="tel:+33621544835">+33 6 21 54 48 35</a></li>
+                      <li class="contact"><svg><use href="/icons.svg#email" /></svg><a href="mailto:edgar.jacquemoud99@gmail.com">edgar.jacquemoud99@gmail.com</a></li>
+                      <li class="contact contact-link"><svg><use href="/icons.svg#github" /></svg><a target="_blank" rel="noreferrer" href="https://github.com/Nyuu-s">https://github.com/Nyuu-s</a></li>
+                      <li class="contact contact-link"><svg><use href="/icons.svg#linkedin" /></svg><a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/edgargamedev">www.linkedin.com/in/edgargamedev</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="fixed top-[95%] left-1/2" aria-hidden="true">
+            <div id="arrow-down" data-lottie="arrowDown"></div>
+            <div id="arrow-up" data-lottie="arrowUp" hidden></div>
+          </div>
+        </main>
+
+        <!-- PROJECTS: buttons around the 3D grid -->
+        <div id="grid-controls" class="text-white" hidden>
+          <button id="previous-page" class="grid-arrow -translate-x-full" data-t-label="Projects.previous"><svg class="w-5 h-5"><use href="/icons.svg#previous" /></svg></button>
+          <button id="next-page" class="grid-arrow" data-t-label="Projects.next"><svg class="w-5 h-5"><use href="/icons.svg#next" /></svg></button>
+          <div id="filters" class="fixed top-[84%] left-1/2 -translate-x-1/2 flex pointer-events-auto"></div>
+        </div>
+
+        <!-- One project, the list of projects without 3D, or the "not found" page -->
+        <div id="content"></div>
+      </div>
+
+      <div id="loader" class="fixed inset-0 z-50 bg-black text-slate-400 flex flex-col justify-center items-center" hidden>
+        <div class="w-1/4" data-lottie="infinity"></div>
+        <p>Loading: <span id="progress">0</span> %</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

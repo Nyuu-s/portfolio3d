@@ -1,20 +1,20 @@
 # portfolio3d
 
-My portfolio as an interactive 3D room, made with React, Three.js (react-three-fiber) and GSAP.
+My portfolio as an interactive 3D room, made with Three.js, GSAP, Tailwind and Vite. No framework.
 
 ## Commands
 
 ```sh
 npm ci          # install the exact versions of package-lock.json
-npm start       # dev server on http://localhost:3000
+npm run dev     # dev server on http://localhost:5173
 npm run build   # production build in build/
 npm run videos  # makes the videos start faster, to run after adding one (needs ffmpeg)
-npm run analyze # what takes space in the bundle (after a build)
+npm run preview # opens the production build
 ```
 
 ## Deployment
 
-- The site must be served from the root of a domain (`homepage` is `/`).
+- The site must be served from the root of a domain.
 - The routes (`/projects`, `/projects/:id`) only exist in the browser, so the host has to
   return `index.html` for unknown paths ("single page application" or "SPA fallback" setting).
 
@@ -22,13 +22,20 @@ npm run analyze # what takes space in the bundle (after a build)
 
 | Path | Content |
 | --- | --- |
-| `src/App.js` | 3D canvas and its routes |
-| `src/Pages` | HTML part: menu, About, CV, Contact |
-| `src/Components/Room` | the room and its interactions (rocket, cube, lamp) |
-| `src/Components/SolarSystem.jsx` | earth and grid of projects |
-| `src/data/project.js` | list of projects |
+| `index.html` | the page: menu, About, CV and Contact |
+| `src/main.js` | entry point: what to show for each address |
+| `src/scene/stage.js` | renderer, animation loop, mouse on 3D objects |
+| `src/scene/room.js` | the room and its interactions (rocket, cube, lamp) |
+| `src/scene/space.js` | the earth, the stars and the grid of projects |
+| `src/ui` | the HTML parts: menu, scroll of the home page, filters, project pages, CV |
+| `src/data/projects.js` | list of projects |
+| `src/data/age.js` | birth date, for the age in the About text |
 | `src/translations.json` | all the texts, keep the same keys in `en` and `fr` |
-| `public/draco` | decoder of the 3D model, copied from `three/examples/js/libs/draco/gltf` |
-| `public/pdfjs` | PDF worker, copied from `pdfjs-dist/build`. Copy it again when `react-pdf` is updated |
 
 Textures bigger than 4096 px don't load on many phones: resize them before adding them.
+
+## Change the room
+
+Export it from Blender to `src/assets/models` as a `.glb` with Draco compression. Everything in the
+file is shown, no code to write. Only the objects used by an interaction are searched by name in
+`room.js`: `Rocketv2`, `Cube.099`, `Cylinder.007` (gear), `MiniLampe`, `screen.001` and `arcadeScreen.001`.

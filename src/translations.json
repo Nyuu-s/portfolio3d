@@ -23,26 +23,17 @@
             "journey": "I started my studies in Lyon where I got my Bac + 2 (HND). Then, I continued in Rennes for my Bachelor's degree and I completed my journey in Montpellier with a Master's degree (Images and Games)."
           }
         },
-        "CV": {
-          "download": "Download",
-          "skill": "Skills",
-          "formation": "Education",
-          "hobbies": "Hobbies"
-        },
         "Contact": {
           "section": "Contact",
           "title1": "Contact",
           "title2": "Me!",
-          "subtitle": "To contact me, use one of the following methods:",
-          "tel": "+33 6 21 54 48 35",
-          "email": "edgar.jacquemoud99@gmail.com",
-          "github": "https://github.com/Nyuu-s",
-          "linkedin": "https://www.linkedin.com/in/edgargamedev"
-          
+          "subtitle": "To contact me, use one of the following methods:"
         },
         "Projects": {
           "section": "Projects",
           "back": "Back to projects",
+          "previous": "Previous page",
+          "next": "Next page",
           "lang" : "Technologies: ",
           "status" :{
             "on": "In progress..",
@@ -143,7 +134,7 @@
               "title": "Portfolio",
               "menutitle": "Portfolio",
               "shortDesc": "My 3D Portfolio",
-              "desc": "<div>A portfolio created with React and Three.js allowing me to learn about the functioning of WebGL while highlighting my other projects.</div>"
+              "desc": "<div>A portfolio created with Three.js allowing me to learn about the functioning of WebGL while highlighting my other projects.</div>"
             },
             "12": {
               "title": "ULearning1",
@@ -190,26 +181,17 @@
             }
 
           },
-          "CV": {
-            "download": "Télécharger",
-            "skill": "",
-            "formation": "",
-            "hobbies": ""
-          },
           "Contact": {
             "section": "Contact",
             "title1": "Contactez",
             "title2": "Moi !",
-            "subtitle": "Pour me contacter, utilisez l'un des moyens suivants :",
-            "tel": "+33 6 21 54 48 35",
-            "email": "edgar.jacquemoud99@gmail.com",
-            "github": "https://github.com/Nyuu-s",
-            "linkedin": "https://www.linkedin.com/in/edgargamedev"
-            
+            "subtitle": "Pour me contacter, utilisez l'un des moyens suivants :"
           },
           "Projects": {
             "section": "Projets",
             "back": "Retour aux projets",
+            "previous": "Page précédente",
+            "next": "Page suivante",
             "lang" : "Technologies: ",
             "status" :{
               "on": "En cours..",
@@ -303,7 +285,7 @@
               "title" :"Portfolio",
               "menutitle" :"Portfolio",
               "shortDesc" :"Mon Portfolio en 3D",
-              "desc": "<div> Un portfolio créé avec react et Three.js permettant d'apprendre le fonctionnement de WebGL tout en mettant en valeurs mes autres projets. </div> "
+              "desc": "<div> Un portfolio créé avec Three.js permettant d'apprendre le fonctionnement de WebGL tout en mettant en valeurs mes autres projets. </div> "
             },
             "12": {
               "title" :"ULearning1",

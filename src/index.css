@@ -1,31 +1,147 @@
-
-
-
-
-
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@layer base {
-  html,
-  body,
-  #root {
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    margin: 0;
-  }
-
-  #root {
-    background-color: #000005;
-  }
-}
 
 @font-face {
   font-family: "RALEWAY";
   src: url("./assets/Fonts/Raleway-VariableFont_wght.woff2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background-color: #000005;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  /* MENU */
+  /* The closed menu is still there, over the page: only its buttons catch the clicks */
+  #menu {
+    color: #522263;
+    pointer-events: none;
+  }
+
+  #menu button {
+    pointer-events: auto;
+  }
+
+  .dark #menu,
+  #menu.on-black {
+    color: white;
+  }
+
+  .menu-item {
+    @apply mx-2 w-full pt-2 sm:text-center whitespace-nowrap;
+  }
+
+  /* On phones the open menu is a dark block over the page */
+  @media (max-width: 639px) {
+    #menu.open {
+      color: white;
+    }
+
+    #menu.open .menu-background {
+      @apply bg-main-dark-bg pointer-events-auto;
+    }
+  }
+
+  /* HOME */
+  .no-3d {
+    @apply bg-[#dddbd9] dark:bg-main-dark-bg;
+  }
+
+  .panel {
+    @apply absolute inset-0 pt-5 px-[4%] overflow-hidden scrollbar-hide pointer-events-auto dark:text-slate-300;
+  }
+
+  .panel-bar {
+    @apply absolute top-0 left-0 z-10 w-4 h-screen rounded-full origin-top dark:bg-[#3C3C86] bg-[#522263];
+  }
+
+  .card-button {
+    @apply bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2 px-4 border border-gray-400 rounded shadow;
+  }
+
+  .contact {
+    @apply flex items-center p-2;
+  }
+
+  .contact svg {
+    @apply w-4 h-4 mx-2 shrink-0;
+  }
+
+  .contact-link {
+    @apply text-blue-900 dark:text-cyan-300 hover:text-blue-600;
+  }
+
+  /* Titles that go from one side of a "cube" to the other */
+  .flow {
+    @apply flex h-20 text-2xl font-bold text-black dark:text-slate-300;
+  }
+
+  .flow-side {
+    @apply relative w-full overflow-hidden whitespace-nowrap origin-right bg-[#D4C4DE] dark:bg-[#0D0D21];
+    transform: perspective(100px) rotateY(-15deg);
+  }
+
+  .flow-side:last-child {
+    @apply origin-left bg-[#c7a4dd] dark:bg-[#26265E];
+    transform: perspective(100px) rotateY(15deg);
+  }
+
+  .flow-side > span {
+    @apply absolute top-5 left-0 w-full;
+    animation: flow-left 5s linear infinite;
+  }
+
+  .flow-right .flow-side > span {
+    animation-name: flow-right;
+  }
+
+  /* The text enters the second side when it leaves the first one, after a third of the way */
+  .flow-left .flow-side:first-child > span,
+  .flow-right .flow-side:last-child > span {
+    animation-delay: 1.67s;
+    animation-fill-mode: backwards;
+  }
+
+  @keyframes flow-left {
+    from { transform: translateX(100%) }
+    to { transform: translateX(-200%) }
+  }
+
+  @keyframes flow-right {
+    from { transform: translateX(-100%) }
+    to { transform: translateX(200%) }
+  }
+
+  /* PROJECTS */
+  .grid-arrow {
+    @apply fixed top-1/2 p-2 pointer-events-auto;
+    /* Beside the grid, see fitCamera() in scene/space.js */
+    left: calc(50% + min(42vh, 41vw));
+  }
+
+  .grid-arrow:first-child {
+    left: calc(50% - min(42vh, 41vw));
+  }
+
+  /* The texts of a project are one or more <div>, from the translations */
+  .project-text > div {
+    @apply ml-5 my-2;
+  }
+
+  .project img,
+  .project video,
+  .project iframe {
+    @apply mx-auto my-5;
+  }
 }

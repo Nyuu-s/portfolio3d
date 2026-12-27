@@ -1,19 +1,25 @@
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
-import useStore from './Context/ContextZustand';
-import resources from './translations.json' 
+import translations from './translations.json'
+import { getAge } from './data/age'
+import { get } from './store'
 
+const values = { age: getAge() }
 
-function Init() {
-    // The language comes from the store (saved choice, or the browser language)
-    const setHtmlLang = (lng) => { document.documentElement.lang = lng }
-    i18n.on('languageChanged', setHtmlLang)
-
-    i18n.use(initReactI18next).init({
-        fallbackLng: 'en',
-        lng: useStore.getState().lang,
-        resources,
-    })
+// t('About.section') -> the text in the current language
+export function t(key) {
+  const text = key.split('.').reduce((node, name) => node?.[name], translations[get('lang')].translation)
+  if (text === undefined) {
+    console.warn(`No "${get('lang')}" translation for ${key}`)
+    return key
+  }
+  return typeof text === 'string' ? text.replace(/{{(\w+)}}/g, (_, name) => values[name]) : text
 }
 
-export default Init
+// Fills the elements that have a data-t... attribute, see index.html
+export function translate(root) {
+  root.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t) })
+  root.querySelectorAll('[data-t-html]').forEach((el) => { el.innerHTML = t(el.dataset.tHtml) })
+  root.querySelectorAll('[data-t-label]').forEach((el) => {
+    el.ariaLabel = t(el.dataset.tLabel)
+    el.title = el.ariaLabel
+  })
+}
