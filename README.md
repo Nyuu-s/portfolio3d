@@ -8,6 +8,7 @@ My portfolio as an interactive 3D room, made with React, Three.js (react-three-f
 npm ci          # install the exact versions of package-lock.json
 npm start       # dev server on http://localhost:3000
 npm run build   # production build in build/
+npm run videos  # makes the videos start faster, to run after adding one (needs ffmpeg)
 npm run analyze # what takes space in the bundle (after a build)
 ```
 
