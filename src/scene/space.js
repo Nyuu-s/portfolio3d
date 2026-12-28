@@ -1,7 +1,7 @@
 import gsap from 'gsap'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import cloudsFile from '../assets/textures/4k_earth_clouds.jpg'
+import cloudsFile from '../assets/textures/2k_earth_clouds.jpg'
 import dayFile from '../assets/textures/4k_earth_daymap.jpg'
 import nightFile from '../assets/textures/4k_earth_nightmap.jpg'
 import { categories } from '../data/projects'
@@ -12,18 +12,29 @@ import fragmentShader from './shaders/fragment'
 import starsFragmentShader from './shaders/starsFragment'
 import starsVertexShader from './shaders/starsVertex'
 import vertexShader from './shaders/vertex'
+import { createRocket, ROCKET_ON_SCREEN, SPACE_LIGHT } from './rocket'
 import { createText, disposeText } from './text'
 
 const EARTH_ANGLE = -0.471239
+const STARS = 5000
 const GRID_Z = 10 // the grid of projects is between the earth and the camera
 const CARD = { width: 3, height: 2, stepX: 3.5, stepY: 2.5 }
 const CARD_COLOR = [15 / 255, 15 / 255, 15 / 255]
 const CARD_HOVER_COLOR = [0, 0.2, 0]
 
-export async function createSpace({ canvas, onOpen }) {
+// onProgress  part of the files already downloaded, from 0 to 1
+// onOpen      a project was clicked
+// onArrival   the rocket is gone, after a flight from the room
+export async function createSpace({ canvas, onProgress, onOpen, onArrival }) {
   const loader = new THREE.TextureLoader()
+  const files = [dayFile, nightFile, cloudsFile]
+  let loaded = 0
   const [day, night, clouds] = await Promise.all([
-    ...[dayFile, nightFile, cloudsFile].map((file) => loader.loadAsync(file)),
+    ...files.map(async (file) => {
+      const texture = await loader.loadAsync(file)
+      onProgress(++loaded / files.length)
+      return texture
+    }),
     document.fonts.load('16px RALEWAY'),
   ])
   clouds.colorSpace = THREE.SRGBColorSpace
@@ -40,7 +51,7 @@ export async function createSpace({ canvas, onOpen }) {
   controls.enabled = false
 
   const earth = createEarth({ day, night, clouds })
-  const stars = createStars(5000)
+  const stars = createStars(STARS)
   const grid = new THREE.Group()
   scene.add(earth.group, stars, grid)
 
@@ -48,7 +59,7 @@ export async function createSpace({ canvas, onOpen }) {
   let cardsReady = false
   function playIntro() {
     gsap.timeline()
-      .fromTo(stars.geometry.drawRange, { count: 0 }, { count: 5000, duration: 2 })
+      .fromTo(stars.geometry.drawRange, { count: 0 }, { count: STARS, duration: 2 })
       .fromTo(earth.group.scale, { x: 0, y: 0, z: 0 }, { x: 1, y: 1, z: 1, duration: 3 })
     gsap.from(grid.children.map(({ scale }) => scale), {
       x: 0, y: 0, z: 0, duration: 1.5, delay: 2, stagger: 0.3,
@@ -56,7 +67,76 @@ export async function createSpace({ canvas, onOpen }) {
     cardsReady = true
   }
 
+  // ROCKET: second part of the flight. The camera goes up with it until the projects are
+  // behind the rocket, then the rocket goes on alone, over the earth.
+  let flight
+
+  function startFlight(rocketMesh) {
+    cardsReady = true
+    const { object, exhaust } = createRocket(rocketMesh)
+    // Only the rocket needs light: the earth, the stars and the projects have their own
+    const ambient = new THREE.AmbientLight('white', SPACE_LIGHT.ambient)
+    const sun = new THREE.DirectionalLight('white', SPACE_LIGHT.sun)
+    sun.position.set(-1.5, 7, 3)
+    scene.add(object, ambient, sun)
+
+    const DISTANCE = 12 // from the camera, in front of the projects
+    const { z } = fittingPosition()
+    const size = ROCKET_ON_SCREEN * 2 * DISTANCE * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
+    object.scale.setScalar(size)
+    exhaust.power.value = 1
+
+    // Up, over the grid and the earth, then hidden behind it
+    const path = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0, z - DISTANCE),
+      new THREE.Vector3(0, 3, z - DISTANCE - 1),
+      new THREE.Vector3(0, 5.2, GRID_Z - 1),
+      new THREE.Vector3(0, 6.6, 0),
+      new THREE.Vector3(0, 5.5, -12),
+      new THREE.Vector3(0, 0, -26),
+    ])
+    const UP = new THREE.Vector3(0, 1, 0)
+    const state = { height: -48, away: 0 }
+
+    const place = () => {
+      camera.position.set(0, state.height, z)
+      camera.rotation.set(0, 0, 0)
+      path.getPointAt(state.away, object.position)
+      object.position.y += state.height
+      object.quaternion.setFromUnitVectors(UP, path.getTangentAt(state.away))
+      // It leaves straight up, the turn comes little by little
+      object.quaternion.slerp(new THREE.Quaternion(), 1 - Math.min(1, state.away * 5))
+    }
+
+    const cards = grid.children.map(({ scale }) => scale)
+    const timeline = gsap.timeline({ onUpdate: place, onComplete: stopFlight })
+      .fromTo(stars.geometry.drawRange, { count: 0 }, { count: STARS, duration: 1, ease: 'power2.in' })
+      .to(state, { height: 0, duration: 3.8, ease: 'power2.out' }, 0)
+      .fromTo(cards, { x: 0.001, y: 0.001, z: 0.001 }, { x: 1, y: 1, z: 1, duration: 0.8, stagger: 0.08, ease: 'back.out(1.4)' }, 1.7)
+      .to(state, { away: 1, duration: 2.8, ease: 'sine.in' }, 3.4)
+    place()
+
+    flight = {
+      update: exhaust.update,
+      stop() {
+        timeline.progress(1, true).kill()
+        scene.remove(object, ambient, sun)
+        exhaust.points.geometry.dispose()
+      },
+    }
+  }
+
+  function stopFlight() {
+    if (!flight) return
+    flight.stop()
+    flight = undefined
+    camera.position.copy(fittingPosition())
+    controls.enabled = grid.visible
+    onArrival()
+  }
+
   // GRID OF PROJECTS
+  let visible = false
   const clickables = []
   let gridWidth = 0
   let aspect = 1
@@ -117,38 +197,47 @@ export async function createSpace({ canvas, onOpen }) {
     fitCamera()
   }
 
-  // Moves back on narrow screens until the grid fits
-  function fitCamera() {
-    if (!visible) return
+  // Further on narrow screens, until the grid fits
+  function fittingPosition() {
     const halfFov = THREE.MathUtils.degToRad(camera.fov / 2)
-    const z = Math.max(30, GRID_Z + gridWidth / 2 / (Math.tan(halfFov) * aspect))
-    gsap.to(camera.position, { x: 0, y: 0, z, overwrite: true })
+    return new THREE.Vector3(0, 0, Math.max(30, GRID_Z + gridWidth / 2 / (Math.tan(halfFov) * aspect)))
   }
 
-  let visible = false
+  function fitCamera() {
+    if (visible && !flight) gsap.to(camera.position, { ...fittingPosition(), overwrite: true })
+  }
 
   return {
     scene,
     camera,
-    get clickables() { return grid.visible ? clickables : [] },
+    get clickables() { return grid.visible && !flight ? clickables : [] },
     setProjects,
+    startFlight,
+
+    skip() {
+      const skipped = Boolean(flight)
+      stopFlight()
+      return skipped
+    },
 
     // The grid is hidden while a project is open
     showGrid(show) {
       grid.visible = show
-      controls.enabled = show
+      controls.enabled = show && !flight
       if (show && !cardsReady) playIntro()
     },
 
     show() {
       visible = true
-      camera.position.set(0, 0, 20)
       controls.target.set(0, 0, 0)
+      if (flight) return
+      camera.position.set(0, 0, 20)
       fitCamera()
     },
 
     hide() {
       visible = false
+      stopFlight()
       controls.enabled = false
     },
 
@@ -162,7 +251,8 @@ export async function createSpace({ canvas, onOpen }) {
     update(delta) {
       earth.update(delta)
       stars.material.uniforms.time.value += delta
-      controls.update()
+      if (flight) flight.update(delta)
+      else controls.update()
     },
   }
 }

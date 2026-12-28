@@ -5,12 +5,15 @@ import * as THREE from 'three'
 //   scene, camera
 //   clickables   list of { object, enter, leave, move, click }, all the functions are optional
 //   show(), hide(), resize(width, height), update(delta)
+//   shadowsMoved   true when the shadows have to be drawn again
+//   skip()         optional, called on any click. Returns true if there was something to skip
 export function createStage({ container, canvas, surfaces }) {
   // Throws when WebGL is not available
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2))
   renderer.toneMapping = THREE.CineonToneMapping
   renderer.shadowMap.enabled = true
+  renderer.shadowMap.autoUpdate = false // they are as heavy as the room itself, see shadowsMoved
 
   const timer = new THREE.Timer()
   timer.connect(document) // no big jump when coming back to the tab
@@ -64,7 +67,8 @@ export function createStage({ container, canvas, surfaces }) {
   container.addEventListener('click', (event) => {
     // Turning around the earth is not a click
     const distance = pressed ? Math.hypot(event.clientX - pressed.clientX, event.clientY - pressed.clientY) : 0
-    if (distance < 6) pick(event)?.click?.()
+    if (distance >= 6 || (surfaces.includes(event.target) && world?.skip?.())) return
+    pick(event)?.click?.()
   })
 
   renderer.setAnimationLoop((time) => {
@@ -73,10 +77,22 @@ export function createStage({ container, canvas, surfaces }) {
     if (mouseMoved) hover(pick(lastMove))
     mouseMoved = false
     world.update(timer.getDelta())
+    renderer.shadowMap.needsUpdate = Boolean(world.shadowsMoved)
     renderer.render(world.scene, world.camera)
   })
 
   return {
+    // Sends everything to the graphics card, to avoid a freeze when the world appears
+    async prepare({ scene, camera }) {
+      scene.traverse(({ material }) => {
+        if (!material) return
+        const textures = [...Object.values(material), ...Object.values(material.uniforms ?? {}).map(({ value }) => value)]
+        for (const texture of textures)
+          if (texture?.isTexture && !texture.isVideoTexture) renderer.initTexture(texture)
+      })
+      await renderer.compileAsync(scene, camera)
+    },
+
     setWorld(newWorld) {
       if (newWorld === world) return
       hover(undefined)

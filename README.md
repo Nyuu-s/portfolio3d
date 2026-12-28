@@ -28,6 +28,7 @@ npm run preview # opens the production build
 | `src/scene/stage.js` | renderer, animation loop, mouse on 3D objects |
 | `src/scene/room.js` | the room and its interactions (rocket, cube, lamp) |
 | `src/scene/space.js` | the earth, the stars and the grid of projects |
+| `src/scene/rocket.js`, `exhaust.js` | the rocket of the flight, shared by the room and space, and its fire |
 | `src/ui` | the HTML parts: menu, scroll of the home page, filters, project pages, CV |
 | `src/data/projects.js` | list of projects |
 | `src/data/age.js` | birth date, for the age in the About text |
@@ -40,3 +41,6 @@ Textures bigger than 4096 px don't load on many phones: resize them before addin
 Export it from Blender to `src/assets/models` as a `.glb` with Draco compression. Everything in the
 file is shown, no code to write. Only the objects used by an interaction are searched by name in
 `room.js`: `Rocketv2`, `Cube.099`, `Cylinder.007` (gear), `MiniLampe`, `screen.001` and `arcadeScreen.001`.
+
+Keep the file small, it is most of the loading time: resize the textures to 1024 px, use JPEG, and only
+export the animation of the cube (the animations of the other objects weighed more than the room itself).

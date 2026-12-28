@@ -1,4 +1,3 @@
-import { DefaultLoadingManager } from 'three'
 import { $ } from './dom'
 import { translate } from './i18n'
 import { startLotties } from './lottie'
@@ -22,31 +21,64 @@ try {
   console.error(error) // no WebGL: the rest of the site works without it
 }
 
+const setProgress = (progress) => { $('#progress').textContent = Math.round(progress * 100) }
+const setFlying = (flying) => app.classList.toggle('flying', flying)
+
 // The two 3D worlds, downloaded the first time they are needed
 const worlds = {
-  room: once(() => import('./scene/room').then(({ createRoom }) => createRoom({
-    onLaunch: () => navigate('/projects'),
-  }))),
-  space: once(() => import('./scene/space').then(async ({ createSpace }) => {
-    const space = await createSpace({ canvas, onOpen: (id) => navigate(`/projects/${id}`) })
+  room: once(async () => {
+    const { createRoom } = await import('./scene/room')
+    const room = await createRoom({
+      onProgress: setProgress,
+      onAim: () => worlds.space().catch(() => {}), // so that space is ready at the end of the flight
+      onLaunch() {
+        setFlying(true)
+        worlds.space().catch(() => {})
+      },
+      async onSky(rocketMesh) {
+        const space = await worlds.space().catch(() => {}) // on error, showPage() deals with it
+        if (currentRoute().name !== 'home') return
+        if (space && rocketMesh) space.startFlight(rocketMesh)
+        else setFlying(false)
+        navigate('/projects')
+      },
+      onSkip() {
+        setFlying(false)
+        navigate('/projects')
+      },
+    })
+    await stage.prepare(room)
+    return room
+  }),
+  space: once(async () => {
+    const { createSpace } = await import('./scene/space')
+    const space = await createSpace({
+      canvas,
+      onProgress: setProgress,
+      onOpen: (id) => navigate(`/projects/${id}`),
+      onArrival: () => setFlying(false),
+    })
     grid = createGrid((projects, columns) => {
-      stage.resetHover()
+      // Not while space is only being prepared: the mouse is still in the room
+      if (worldOf(currentRoute()) === 'space') stage.resetHover()
       space.setProjects(projects, columns)
     })
     const resizeGrid = () => grid.resize(app.clientWidth, app.clientHeight)
     window.addEventListener('resize', resizeGrid)
     resizeGrid()
     grid.update()
+    await stage.prepare(space)
     return space
-  })),
+  }),
 }
 let grid
 
 async function showWorld(name) {
-  if (!stage) return
-  stage.resetHover()
   const loader = $('#loader')
-  loader.hidden = false
+  if (!stage) return loader.classList.add('done')
+  stage.resetHover()
+  // Nothing to see if it is ready at once
+  const timer = setTimeout(() => loader.classList.remove('done'), 50)
   try {
     const world = await worlds[name]()
     // The visitor may have changed page during the download
@@ -58,14 +90,17 @@ async function showWorld(name) {
     console.error(error)
     stage.setWorld(undefined)
     app.classList.toggle('no-3d', name === 'room')
+  } finally {
+    clearTimeout(timer)
   }
-  loader.hidden = true
+  loader.classList.add('done')
 }
 
 const worldOf = (route) => route.name === 'home' ? 'room' : 'space'
 
 function showPage(route) {
   const isHome = route.name === 'home'
+  if (route.name !== 'projects') setFlying(false)
   isHome ? showHome() : hideHome()
   setMenuOnBlack(!isHome)
   renderContent(route)
@@ -90,7 +125,13 @@ function renderContent(route) {
 
 function goTo(path, section) {
   navigate(path)
-  if (path === '/') scrollToSection(section)
+  if (path !== '/') return
+  // During the flight we are still on the home page
+  if (app.classList.contains('flying')) {
+    setFlying(false)
+    worlds.room().then((room) => room.stopFlight())
+  }
+  scrollToSection(section)
 }
 
 // Runs a function only the first time, then gives the same result.
@@ -101,10 +142,6 @@ function once(create) {
     result = undefined
     throw error
   })
-}
-
-DefaultLoadingManager.onProgress = (_, loaded, total) => {
-  $('#progress').textContent = Math.round((loaded / total) * 100)
 }
 
 startLotties(document)

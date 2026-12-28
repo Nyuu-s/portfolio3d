@@ -123,6 +123,42 @@
     to { transform: translateX(200%) }
   }
 
+  /* FLIGHT of the rocket: only the 3D and the menu */
+  #home h1,
+  #grid-controls {
+    transition: opacity 0.5s;
+  }
+
+  .flying #menu {
+    color: white;
+    transition: color 1s 2.5s;
+  }
+
+  .flying #page {
+    overflow: hidden;
+  }
+
+  .flying #home h1,
+  .flying #home > .fixed,
+  .flying #grid-controls {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .flying #grid-controls * {
+    pointer-events: none;
+  }
+
+  /* LOADER: disappears slowly */
+  #loader {
+    transition: opacity 0.4s, visibility 0.4s;
+  }
+
+  #loader.done {
+    opacity: 0;
+    visibility: hidden;
+  }
+
   /* PROJECTS */
   .grid-arrow {
     @apply fixed top-1/2 p-2 pointer-events-auto;

@@ -9,25 +9,33 @@ import noiseVideo2 from '../assets/textures/screen_noise2.mp4'
 import pcVideo from '../assets/textures/screen_video.mp4'
 import { $ } from '../dom'
 import { get, watch } from '../store'
+import { mergeStatic } from './merge'
+import { createRocket, ROCKET_ON_SCREEN, SPACE_LIGHT } from './rocket'
 import { createText } from './text'
 
 const { damp } = THREE.MathUtils
 const { PI } = Math
 
-// Color and intensity of the lights for each theme
+// Color and intensity of the lights for each theme, and color of the floor once lit
 const LIGHTS = {
-  light: { color: new THREE.Color(0xf2e9e4), ambient: 0.5 * PI },
-  dark: { color: new THREE.Color(0x22223b), ambient: 2 * PI },
+  light: { color: new THREE.Color(0xf2e9e4), ambient: 0.5 * PI, floor: '#dfdbda' },
+  dark: { color: new THREE.Color(0x22223b), ambient: 2 * PI, floor: '#37366b' },
 }
 const LAMP_INTENSITY = PI
 const BLACK = { r: 0, g: 0, b: 0 }
 const rgb = ({ r, g, b }) => ({ r, g, b })
 
-export async function createRoom({ onLaunch }) {
+// onProgress  part of the model already downloaded, from 0 to 1
+// onAim       the mouse is on the rocket
+// onLaunch    the rocket was clicked
+// onSky       it left the room, with its mesh to continue the flight in space. Nothing: no flight.
+// onSkip      a click during the flight
+export async function createRoom({ onProgress, onAim, onLaunch, onSky, onSkip }) {
   const loader = new GLTFLoader()
-  loader.setDRACOLoader(new DRACOLoader())
+  // The decoder is downloaded at the same time as the model, not after it
+  loader.setDRACOLoader(new DRACOLoader().preload())
   const [{ scene: model, animations }] = await Promise.all([
-    loader.loadAsync(roomFile),
+    loader.loadAsync(roomFile, ({ loaded, total }) => { if (total) onProgress(loaded / total) }),
     document.fonts.load('16px RALEWAY'),
   ])
 
@@ -68,15 +76,17 @@ export async function createRoom({ onLaunch }) {
   })
 
   // Names given in Blender, without the dots
-  const rocket = model.getObjectByName('Rocketv2')
+  const rocketMesh = model.getObjectByName('Rocketv2')
   const cube = model.getObjectByName('Cube099')
   const gear = model.getObjectByName('Cylinder007')
   const lamp = model.getObjectByName('MiniLampe').children.find(({ material }) => material.name === 'Material')
   const pcScreen = model.getObjectByName('screen001')
   const arcadeScreen = model.getObjectByName('arcadeScreen001')
 
-  const rocketStart = rocket.position.clone()
   const cubeScale = cube.scale.clone()
+
+  // All the rest never moves: a few big meshes are much faster to draw than 180 small ones
+  mergeStatic(model, [rocketMesh, cube, gear, lamp, pcScreen, arcadeScreen])
 
   // The animation of the cube made in Blender
   const mixer = new THREE.AnimationMixer(model)
@@ -84,7 +94,7 @@ export async function createRoom({ onLaunch }) {
 
   // SCREENS
   const createScreen = (file) => {
-    const video = Object.assign(document.createElement('video'), { src: file, loop: true, muted: true, playsInline: true })
+    const video = Object.assign(document.createElement('video'), { preload: 'none', src: file, loop: true, muted: true, playsInline: true })
     const map = new THREE.VideoTexture(video)
     map.colorSpace = THREE.SRGBColorSpace
     return { video, material: new THREE.MeshBasicMaterial({ map }) }
@@ -128,12 +138,9 @@ export async function createRoom({ onLaunch }) {
   const cubeLight = new THREE.PointLight('red', 2 * PI, 0.22, 0)
   cube.add(cubeLight)
 
-  // The cube is hollow, this invisible box makes it easy to click
-  const cubeBox = new THREE.Mesh(
-    new THREE.BoxGeometry(...cube.geometry.boundingBox.getSize(new THREE.Vector3())),
-    new THREE.MeshBasicMaterial({ visible: false }),
-  )
-  cube.add(cubeBox)
+  // The cube is hollow, and the rocket is very small on a phone
+  const cubeBox = addClickBox(cube, 1)
+  const rocketBox = addClickBox(rocketMesh, 1.7)
 
   let lampOn = false
   let cubeOn = false
@@ -184,46 +191,105 @@ export async function createRoom({ onLaunch }) {
     updateLights()
   }
 
-  // ROCKET: the camera goes under it, follows it, then the projects are shown
-  let launch
-  let followRocket = false
-  const rocketView = new THREE.Camera()
-  rocketView.position.set(-1.5, 5, 4)
-  model.add(rocketView)
+  // ROCKET: first part of the flight, from the shelf to the black sky.
+  // The second part is in space.js: same rocket at the same place on the screen.
+  let flight
 
-  function startRocket() {
+  function startFlight() {
     stopCube()
-    rocket.material.emissive.set('black')
+    onLaunch()
 
-    rocketView.lookAt(rocket.getWorldPosition(new THREE.Vector3()))
-    const { x, y, z } = rocketView.getWorldPosition(new THREE.Vector3())
-    const start = camera.quaternion.clone()
-    const end = rocketView.getWorldQuaternion(new THREE.Quaternion())
-    const turn = { progress: 0 }
+    const { object, height, exhaust } = createRocket(rocketMesh)
+    object.position.copy(new THREE.Box3().setFromObject(rocketMesh, true).getCenter(new THREE.Vector3()))
+    object.scale.setScalar(height)
+    object.children[0].castShadow = true
+    scene.add(object)
+    rocketMesh.visible = false
 
-    launch = gsap.timeline({ onComplete: onLaunch })
-      .to(camera.position, { x, y, z, duration: 3 })
-      .to(turn, { progress: 1, duration: 3, onUpdate: () => camera.quaternion.slerpQuaternions(start, end, turn.progress) }, '<')
-      .to(view, { pixel: PIXEL * 0.13, duration: 3, onUpdate: updateZoom, onComplete: () => { followRocket = true } }, '<')
-      .to(camera.position, { y: 10, duration: 7 })
-      .to(rocket.position, { y: 50, duration: 7, onComplete: () => { followRocket = false } }, '<')
-      .to(rocket.position, { y: 100, duration: 1 })
+    // The floor can't be seen anymore once the camera looks straight: the sky takes its color, then gets dark
+    scene.background = new THREE.Color(LIGHTS[get('theme')].floor)
+
+    const start = {
+      position: camera.position.clone(),
+      quaternion: camera.quaternion.clone(),
+      pixel: view.pixel,
+      rocket: object.position.clone(),
+    }
+    // In front of the rocket, looking straight at it
+    const end = {
+      position: object.position.clone().add(new THREE.Vector3(0, 0, 4)),
+      quaternion: new THREE.Quaternion(),
+      pixel: height / (ROCKET_ON_SCREEN * innerHeight),
+    }
+
+    // Everything that moves, updated in update()
+    const state = { zoom: 0, shake: 0, climb: 0, lead: 0 }
+    const CLIMB = height * 34
+
+    const timeline = gsap.timeline({ onComplete: () => onSky(rocketMesh) })
+      .to(state, { zoom: 1, duration: 1.7, ease: 'power2.inOut' })
+      // Ignition
+      .to(exhaust.power, { value: 0.16, duration: 0.5 }, 1.1)
+      .to(state, { shake: 1, duration: 0.5 }, '<')
+      // Lift-off: slow, then faster and faster. It takes some advance on the camera, which catches up.
+      .addLabel('liftoff', 1.8)
+      .to(exhaust.power, { value: 1, duration: 0.8 }, 'liftoff')
+      .to(state, { climb: 1, duration: 2.5, ease: 'power2.in' }, 'liftoff')
+      .to(state, { lead: 1, duration: 1, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 'liftoff')
+      // The sky gets dark
+      .to(scene.background, { ...rgb(new THREE.Color('#000005')), duration: 1.4, ease: 'sine.inOut' }, 'liftoff+=0.9')
+      // Once the room is out of the screen
+      .to(ambient, { intensity: SPACE_LIGHT.ambient, duration: 0.7 }, 'liftoff+=1.8')
+      .to([ambient.color, sun.color], { r: 1, g: 1, b: 1, duration: 0.7 }, '<')
+
+    flight = {
+      update(delta) {
+        exhaust.update(delta)
+        const { zoom, shake, climb, lead } = state
+        const time = timeline.time()
+        const up = climb * CLIMB
+        const screen = view.pixel * innerHeight // height of the screen, in units
+
+        object.position.copy(start.rocket)
+        object.position.y += up + lead * 0.12 * screen
+        object.position.x += Math.sin(time * 71) * shake * height * 0.012
+        object.position.z += Math.sin(time * 57) * shake * height * 0.012
+
+        // The zoom is even to the eye when the logarithm of the size changes evenly
+        view.pixel = start.pixel * (end.pixel / start.pixel) ** zoom
+        updateZoom()
+        camera.position.lerpVectors(start.position, end.position, zoom)
+        camera.position.y += up
+        camera.quaternion.slerpQuaternions(start.quaternion, end.quaternion, zoom)
+      },
+      stop() {
+        timeline.kill()
+        gsap.killTweensOf([state, exhaust.power])
+        scene.remove(object)
+        scene.background = null
+        exhaust.points.geometry.dispose()
+        rocketMesh.visible = true
+      },
+    }
   }
 
-  function stopRocket() {
-    launch?.kill()
-    launch = undefined
-    followRocket = false
-    rocket.position.copy(rocketStart)
+  function stopFlight() {
+    if (!flight) return
+    flight.stop()
+    flight = undefined
     resetCamera()
+    updateLights()
   }
 
   const clickables = [
     {
-      object: rocket,
-      enter: () => { if (!launch) rocket.material.emissive.set('red') },
-      leave: () => rocket.material.emissive.set('black'),
-      click: () => launch ? stopRocket() : startRocket(),
+      object: rocketBox,
+      enter() {
+        rocketMesh.material.emissive.set('red')
+        onAim()
+      },
+      leave: () => rocketMesh.material.emissive.set('black'),
+      click: () => calmMotion.matches ? onSky() : startFlight(),
     },
     { object: cubeBox, click: () => cubeOn ? stopCube() : startCube() },
     {
@@ -276,6 +342,8 @@ export async function createRoom({ onLaunch }) {
     })
   }
 
+  let shadowsMoved = true
+  let lastPlacement
   let visible = false
   watch('theme', (theme) => {
     lampOn = theme === 'dark'
@@ -286,10 +354,18 @@ export async function createRoom({ onLaunch }) {
   return {
     scene,
     camera,
-    clickables,
+    get clickables() { return flight ? [] : clickables },
+    get shadowsMoved() { return shadowsMoved },
+    stopFlight,
+
+    skip() {
+      if (flight) onSkip()
+      return Boolean(flight)
+    },
 
     show() {
       visible = true
+      lastPlacement = undefined
       resetCamera()
       playScreens(screens)
       setupScroll()
@@ -299,7 +375,7 @@ export async function createRoom({ onLaunch }) {
     hide() {
       visible = false
       stopCube()
-      stopRocket()
+      stopFlight()
       playScreens(null)
       scroll.revert()
       window.removeEventListener('mousemove', onMouseMove)
@@ -316,14 +392,31 @@ export async function createRoom({ onLaunch }) {
 
     update(delta) {
       mixer.update(delta)
-      if (followRocket) {
-        camera.lookAt(rocket.getWorldPosition(new THREE.Vector3()))
-      } else {
+      if (flight) flight.update(delta)
+      else {
         model.rotation.x = damp(model.rotation.x, tilt.x, 6, delta)
         model.rotation.y = damp(model.rotation.y, tilt.y, 6, delta)
       }
       gear.rotateY(gearDirection * 0.6 * delta)
       if (cubeOn && !calmMotion.matches) cube.rotation.y += 3 * delta
+
+      // The small cube turns all the time, its shadow doesn't need to follow
+      const { rotation, position, scale } = model
+      const placement = [rotation.x, rotation.y, position.x, scale.x].map((value) => value.toFixed(4)).join()
+      shadowsMoved = placement !== lastPlacement || gearDirection !== 0 || cubeOn || Boolean(flight)
+      lastPlacement = placement
     },
   }
+}
+
+// Adds an invisible box around a mesh, to click it more easily. size: 1 is the size of the mesh.
+function addClickBox(mesh, size) {
+  const { boundingBox } = mesh.geometry
+  const box = new THREE.Mesh(
+    new THREE.BoxGeometry(...boundingBox.getSize(new THREE.Vector3()).multiplyScalar(size)),
+    new THREE.MeshBasicMaterial({ visible: false }),
+  )
+  boundingBox.getCenter(box.position)
+  mesh.add(box)
+  return box
 }

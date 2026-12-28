@@ -1,5 +1,5 @@
 import { $ } from '../dom'
-import { watch } from '../store'
+import { get, watch } from '../store'
 
 // Files in public/, one for each language
 const FILES = {
@@ -13,19 +13,27 @@ const link = $('#cv-link')
 const canvas = $('canvas', link)
 
 export function setupCv() {
-  watch('lang', (lang) => {
-    link.href = FILES[lang]
-    draw(FILES[lang]).catch((error) => {
+  // The PDF reader is heavy: it waits until the visitor starts to scroll
+  let scrolled = false
+  const update = () => {
+    const file = FILES[get('lang')]
+    link.href = file
+    if (scrolled) draw(file).catch((error) => {
       // The link still opens the file
       console.error(error)
       link.textContent = 'CV (PDF)'
     })
-  })
+  }
+
+  watch('lang', update)
+  $('#page').addEventListener('scroll', () => {
+    scrolled = true
+    update()
+  }, { once: true })
 }
 
 // Draws the first page
 async function draw(file) {
-  // The PDF reader is heavy, it is loaded after the rest of the site
   const [pdfjs, { default: workerSrc }] = await Promise.all([
     import('pdfjs-dist/legacy/build/pdf.mjs'),
     import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url'),
