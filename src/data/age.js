@@ -1,6 +1,4 @@
-// Used for "I am ... years old" in the About section.
-// This file is public: the month is precise enough, no need for the real day.
-const BIRTH_DATE = '1999-06-01' // TODO: put the right month
+const BIRTH_DATE = '1999-04-01' 
 
 export function getAge(today = new Date()) {
     const [year, month, day] = BIRTH_DATE.split('-').map(Number)

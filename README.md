@@ -9,6 +9,7 @@ npm ci          # install the exact versions of package-lock.json
 npm run dev     # dev server on http://localhost:5173
 npm run build   # production build in build/
 npm run videos  # makes the videos start faster, to run after adding one (needs ffmpeg)
+npm run check   # finds missing files and translations, also done by GitHub on each push
 npm run preview # opens the production build
 ```
 
