@@ -59,11 +59,13 @@
             </div>
           </section>
 
-          <div class="relative w-full h-full">
+          <div class="relative w-full">
             <!-- The room moves to the right while this empty space is scrolled -->
             <div id="spacer" class="h-[2000px] w-full"></div>
 
-            <div id="panels" class="relative sm:w-1/2 w-full h-screen overflow-hidden">
+            <!-- The height of the track is the length of the scroll for the 3 panels -->
+            <div id="panels-track" class="h-[calc(200vh_+_4000px)]">
+            <div id="panels" class="sticky top-0 sm:w-1/2 w-full h-screen overflow-hidden">
               <section id="about" class="panel rounded-tr-[500px] dark:bg-[#161640] bg-white">
                 <div class="panel-bar"></div>
                 <div class="mt-24">
@@ -113,6 +115,7 @@
                 </div>
               </section>
             </div>
+            </div>
           </div>
 
           <div class="fixed top-[95%] left-1/2" aria-hidden="true">
@@ -132,7 +135,7 @@
         <div id="content"></div>
       </div>
 
-      <div id="loader" class="fixed inset-0 z-50 bg-black text-slate-400 flex flex-col justify-center items-center" hidden>
+      <div id="loader" class="fixed inset-0 z-50 bg-black text-slate-400 flex flex-col justify-center items-center">
         <div class="w-1/4" data-lottie="infinity"></div>
         <p>Loading: <span id="progress">0</span> %</p>
       </div>

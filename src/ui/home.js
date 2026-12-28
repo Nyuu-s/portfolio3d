@@ -7,12 +7,13 @@ gsap.registerPlugin(ScrollToPlugin, ScrollTrigger)
 
 const page = $('#page')
 const home = $('#home')
-const panels = $('#panels')
 
 let context
 let trigger
 
-// The 3 panels arrive one after the other while the page is scrolled
+// The 3 panels arrive one after the other while the page is scrolled.
+// They stay on the screen with "position: sticky": the "pin" of ScrollTrigger does it in JavaScript,
+// always a little late compared to the scroll, and they jitter.
 export function showHome() {
   if (context) return
   home.hidden = false
@@ -40,11 +41,10 @@ export function showHome() {
     trigger = ScrollTrigger.create({
       animation: timeline,
       scroller: page,
-      trigger: panels,
+      trigger: '#panels-track',
       start: 'top top',
-      end: 'bottom+=4000',
-      scrub: 0.01,
-      pin: panels,
+      end: 'bottom bottom',
+      scrub: true,
     })
   })
 }
