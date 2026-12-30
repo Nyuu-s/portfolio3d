@@ -1,0 +1,31 @@
+{
+  "families": { "language": "Langages", "kind": "Type", "framework": "Frameworks", "context": "Contexte" },
+  "tags": { "game": "Jeux", "uni": "Université", "lib": "Bibliothèque" },
+  "statuses": { "on": "En cours", "done": "Terminé", "hiatus": "En pause", "tbs": "Pas encore commencé", "off": "Abandonné" },
+  "projects": {
+    "myb": { "title": "Crée ton bingo", "summary": "Un générateur de bingos à jouer et à partager" },
+    "s2c": { "summary": "D'une capture d'écran à du code C" },
+    "remiut": { "summary": "Utilitaire de migration d'enregistrements" },
+    "pballd": { "summary": "Classe les boules de pétanque selon leur distance" },
+    "coib": { "summary": "Compile Objects Into Binary, un outil de build inspiré de nob.h" },
+    "ilexc": { "summary": "Un lexer C simple, compatible avec IBM ILE" },
+    "swapandjump": { "summary": "Prototype d'un petit jeu de plateforme 2D pour tester différents algorithmes de changement de niveau" },
+    "xmas-games": { "title": "Jeux de Noël", "summary": "Des petits jeux à énigmes pour ouvrir ses cadeaux de Noël" },
+    "ll1parser": { "summary": "Un parser LL1 et un générateur de tables d'analyse" },
+    "legacy-search-engine": { "summary": "Un outil pour analyser du code mainframe" },
+    "jedlex": { "summary": "Une bibliothèque de lexing simple en C" },
+    "clogp": { "summary": "Un outil en C pour tracer des logs sous forme de graphiques" },
+    "ulearning1": { "summary": "Mon premier jeu" },
+    "ulearning2": { "summary": "Mon premier jeu multijoueur" },
+    "infectious-engine": { "summary": "Mon propre moteur de jeu" },
+    "snow-temple-run": { "summary": "Un moteur de jeu et un jeu réalisés en groupe à l'université" },
+    "arpa": { "summary": "Un assistant de piano en réalité augmentée" },
+    "anime-list": { "summary": "Une application Windows pour lister les séries et animes vus ou à voir" },
+    "opengl-base": { "summary": "Une base OpenGL pour d'autres projets de rendu" },
+    "inpainting": { "summary": "Projet universitaire : une application de reconstruction d'images" },
+    "image-hdr": { "summary": "Projet universitaire : des images HDR pour l'astrophotographie" },
+    "maze-algorithms": { "title": "Algorithmes de labyrinthe", "summary": "Deux algorithmes de génération de labyrinthes, écrits avec p5.js" },
+    "accessible-cms": { "title": "CMS accessible", "summary": "R&D pour un CMS qui produit des sites respectant les critères d'accessibilité" },
+    "portfolio-3d": { "summary": "La version 3D de ce portfolio" }
+  }
+}

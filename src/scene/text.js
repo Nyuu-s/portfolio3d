@@ -3,7 +3,7 @@ import * as THREE from 'three'
 const PIXELS = 256 // for 1 unit
 
 // A flat, see-through mesh with lines of text in its center.
-// lines: [{ text, size, color }], size in units
+// lines: [{ size, parts: [{ text, color }] }], size in units
 export function createText(width, height, lines) {
   const canvas = document.createElement('canvas')
   canvas.width = width * PIXELS
@@ -15,7 +15,7 @@ export function createText(width, height, lines) {
 
   const LINE_HEIGHT = 1.5
   // Smaller if a line is too long
-  const widths = lines.map(({ text, size }) => { setFont(size); return ctx.measureText(text).width })
+  const widths = lines.map(({ size, parts }) => { setFont(size); return ctx.measureText(parts.map(({ text }) => text).join('')).width })
   const textWidth = Math.max(...widths)
   const scale = Math.min(1, (width * 0.92) / textWidth)
   const textHeight = lines.reduce((sum, { size }) => sum + size * LINE_HEIGHT, 0)
@@ -23,10 +23,14 @@ export function createText(width, height, lines) {
   ctx.translate((width - textWidth * scale) / 2, (height - textHeight * scale) / 2)
   ctx.scale(scale, scale)
   let y = 0
-  for (const { text, size, color } of lines) {
+  for (const { size, parts } of lines) {
     setFont(size)
-    ctx.fillStyle = color
-    ctx.fillText(text, 0, y + (size * LINE_HEIGHT) / 2)
+    let x = 0
+    for (const { text, color } of parts) {
+      ctx.fillStyle = color
+      ctx.fillText(text, x, y + (size * LINE_HEIGHT) / 2)
+      x += ctx.measureText(text).width
+    }
     y += size * LINE_HEIGHT
   }
 

@@ -1,4 +1,4 @@
-// "/" -> home, "/projects" -> projects, "/projects/4" -> project with id "4"
+// "/" -> home, "/projects" -> projects, "/projects/coib" -> project with id "coib"
 export function currentRoute() {
   const path = location.pathname.replace(/(.)\/$/, '$1')
   if (path === '/') return { name: 'home' }

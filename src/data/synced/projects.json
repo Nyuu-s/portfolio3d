@@ -1,0 +1,406 @@
+{
+  "families": {
+    "language": {
+      "label": "Languages",
+      "color": "#fcd34d"
+    },
+    "kind": {
+      "label": "Type",
+      "color": "#c084fc"
+    },
+    "framework": {
+      "label": "Frameworks",
+      "color": "#5eead4"
+    },
+    "context": {
+      "label": "Context",
+      "color": "#fde047"
+    }
+  },
+  "tags": {
+    "c": {
+      "label": "C",
+      "family": "language"
+    },
+    "cpp": {
+      "label": "C++",
+      "family": "language"
+    },
+    "cs": {
+      "label": "C#",
+      "family": "language"
+    },
+    "python": {
+      "label": "Python",
+      "family": "language"
+    },
+    "js": {
+      "label": "Javascript",
+      "family": "language"
+    },
+    "game": {
+      "label": "Games",
+      "family": "kind"
+    },
+    "uni": {
+      "label": "University",
+      "family": "context"
+    },
+    "gui": {
+      "label": "GUI",
+      "family": "kind"
+    },
+    "cli": {
+      "label": "CLI",
+      "family": "kind"
+    },
+    "lib": {
+      "label": "Library",
+      "family": "kind"
+    },
+    "web": {
+      "label": "Web",
+      "family": "kind"
+    },
+    "opengl": {
+      "label": "OpenGL",
+      "family": "framework"
+    },
+    "uwp": {
+      "label": "UWP",
+      "family": "framework"
+    },
+    "p5": {
+      "label": "p5",
+      "family": "framework"
+    },
+    "ts": {
+      "label": "TS",
+      "family": "language"
+    },
+    "vite": {
+      "label": "Vite",
+      "family": "framework"
+    },
+    "cloudflare": {
+      "label": "Cloudflare",
+      "family": "context"
+    }
+  },
+  "statuses": {
+    "on": {
+      "label": "In progress",
+      "color": "#04C9C0"
+    },
+    "done": {
+      "label": "Done",
+      "color": "#31DE45"
+    },
+    "hiatus": {
+      "label": "On hold",
+      "color": "#C3C904"
+    },
+    "tbs": {
+      "label": "To be started",
+      "color": "#C3A000"
+    },
+    "off": {
+      "label": "Dropped",
+      "color": "#C23D0B"
+    }
+  },
+  "projects": [
+    {
+      "slug": "remiut",
+      "title": "remiut",
+      "summary": "Record Migration Utility",
+      "status": "on",
+      "tags": [
+        "c",
+        "cli"
+      ],
+      "link": "https://github.com/Nyuu-s/remiut",
+      "updated": "2026-11-24"
+    },
+    {
+      "slug": "coib",
+      "title": "coib",
+      "summary": "Compile Objects Into Binary, a nob.h inspired build tool",
+      "status": "on",
+      "tags": [
+        "c",
+        "cli"
+      ],
+      "link": "https://github.com/Nyuu-s/coib",
+      "updated": "2026-11-23"
+    },
+    {
+      "slug": "jedlex",
+      "title": "jedlex",
+      "summary": "simple c lexing lib",
+      "status": "on",
+      "tags": [
+        "c",
+        "lib"
+      ],
+      "link": "https://github.com/Nyuu-s/jedlex",
+      "updated": "2026-06-29"
+    },
+    {
+      "slug": "clogp",
+      "title": "clogp",
+      "summary": "C log plotting tool",
+      "status": "on",
+      "tags": [
+        "c",
+        "gui"
+      ],
+      "link": "https://github.com/Nyuu-s/clogp",
+      "updated": "2026-04-10"
+    },
+    {
+      "slug": "myb",
+      "title": "Make your bingo",
+      "summary": "An playable, sharable bingo generator",
+      "status": "done",
+      "tags": [
+        "ts",
+        "web",
+        "vite",
+        "cloudflare"
+      ],
+      "link": "https://github.com/Nyuu-s/myb"
+    },
+    {
+      "slug": "ll1parser",
+      "title": "LL1Parser",
+      "summary": "An LL1 Parser and Parsing table generator",
+      "status": "done",
+      "tags": [
+        "python"
+      ],
+      "link": "https://github.com/Nyuu-s/LL1Parser",
+      "updated": "2025-06-02"
+    },
+    {
+      "slug": "ulearning1",
+      "title": "ULearning1",
+      "summary": "My first game",
+      "status": "done",
+      "tags": [
+        "cpp",
+        "game"
+      ],
+      "link": "https://github.com/Nyuu-s/ULearning1",
+      "updated": "2023-01-28"
+    },
+    {
+      "slug": "snow-temple-run",
+      "title": "Snow Temple Run",
+      "summary": "Our own game engine and game project made during university",
+      "status": "done",
+      "tags": [
+        "cpp",
+        "game",
+        "opengl",
+        "uni"
+      ],
+      "link": "https://github.com/fds-napolitain/m2-temple-run",
+      "updated": "2022-05-08"
+    },
+    {
+      "slug": "arpa",
+      "title": "ARPA",
+      "summary": "Augmented Reality Piano Assistant",
+      "status": "done",
+      "tags": [
+        "cs",
+        "game",
+        "uni"
+      ],
+      "link": "https://github.com/fds-napolitain/m2-projet-ar",
+      "updated": "2022-05-24"
+    },
+    {
+      "slug": "anime-list",
+      "title": "Anime List",
+      "summary": "Windows application to list all series/anime you watched or want to watch",
+      "status": "done",
+      "tags": [
+        "js",
+        "gui"
+      ],
+      "link": "https://github.com/Nyuu-s/animelistReact",
+      "updated": "2022-09-05"
+    },
+    {
+      "slug": "opengl-base",
+      "title": "OpenGL Base",
+      "summary": "Basic setup to use OpenGL for other rendering projects",
+      "status": "done",
+      "tags": [
+        "cpp",
+        "gui",
+        "opengl"
+      ],
+      "link": "https://github.com/Nyuu-s/OpenGl_base",
+      "updated": "2021-08-09"
+    },
+    {
+      "slug": "inpainting",
+      "title": "Inpainting",
+      "summary": "University project: an image reconstruction application",
+      "status": "done",
+      "tags": [
+        "cs",
+        "gui",
+        "uwp",
+        "uni"
+      ],
+      "link": "https://github.com/fds-napolitain/m1-image-inpainting",
+      "updated": "2021-10-14"
+    },
+    {
+      "slug": "image-hdr",
+      "title": "Image HDR",
+      "summary": "University project: HDR images for astrophotography",
+      "status": "done",
+      "tags": [
+        "cpp",
+        "gui",
+        "uni"
+      ],
+      "link": "https://github.com/fds-napolitain/m2-image-hdr",
+      "updated": "2021-12-14"
+    },
+    {
+      "slug": "maze-algorithms",
+      "title": "Maze Algorithms",
+      "summary": "Two maze generation algorithms, written with p5.js",
+      "status": "done",
+      "tags": [
+        "js",
+        "web",
+        "p5"
+      ],
+      "link": "https://github.com/Nyuu-s/labyJs"
+    },
+    {
+      "slug": "accessible-cms",
+      "title": "Accessible CMS",
+      "summary": "R&D for programming a CMS that produces websites respecting accessibility criteria",
+      "status": "done",
+      "tags": [
+        "js",
+        "web"
+      ]
+    },
+    {
+      "slug": "portfolio-3d",
+      "title": "Portfolio 3D",
+      "summary": "3D version of this portfolio",
+      "status": "done",
+      "tags": [
+        "js",
+        "web"
+      ],
+      "link": "https://github.com/Nyuu-s/portfolio3d",
+      "updated": "2023-02-12"
+    },
+    {
+      "slug": "s2c",
+      "title": "s2c",
+      "summary": "Screenshot to C code",
+      "status": "hiatus",
+      "tags": [
+        "c",
+        "cli"
+      ],
+      "link": "https://github.com/Nyuu-s/s2c",
+      "updated": "2026-11-24"
+    },
+    {
+      "slug": "xmas-games",
+      "title": "xmas games",
+      "summary": "small riddle games to open presents for xmas",
+      "status": "hiatus",
+      "tags": [
+        "c",
+        "game"
+      ],
+      "link": "https://github.com/Nyuu-s/xmasGames",
+      "updated": "2024-12-08"
+    },
+    {
+      "slug": "ulearning2",
+      "title": "ULearning2",
+      "summary": "My first multiplayer game",
+      "status": "hiatus",
+      "tags": [
+        "cpp",
+        "game"
+      ],
+      "link": "https://github.com/Nyuu-s/Blaster"
+    },
+    {
+      "slug": "infectious-engine",
+      "title": "Infectious Engine",
+      "summary": "My own game engine project",
+      "status": "hiatus",
+      "tags": [
+        "cpp",
+        "game",
+        "opengl"
+      ],
+      "link": "https://github.com/Nyuu-s/InfectiousEngine",
+      "updated": "2022-01-19"
+    },
+    {
+      "slug": "swapandjump",
+      "title": "SwapAndJump",
+      "summary": "Small platformer 2D game prototype to test different algorithms of swaping levels",
+      "status": "tbs",
+      "tags": [
+        "cpp",
+        "game",
+        "opengl"
+      ],
+      "link": "https://github.com/Nyuu-s/SwapAndJump",
+      "updated": "2024-08-19"
+    },
+    {
+      "slug": "pballd",
+      "title": "pballd",
+      "summary": "Petanque ball distance ranker",
+      "status": "off",
+      "tags": [
+        "c",
+        "gui"
+      ],
+      "link": "https://github.com/Nyuu-s/pballd",
+      "updated": "2026-11-23"
+    },
+    {
+      "slug": "ilexc",
+      "title": "ILexC",
+      "summary": "Simple C lexer with IBM ILE support",
+      "status": "off",
+      "tags": [
+        "python"
+      ],
+      "link": "https://github.com/Nyuu-s/ILexC",
+      "updated": "2024-07-01"
+    },
+    {
+      "slug": "legacy-search-engine",
+      "title": "Legacy Search Engine",
+      "summary": "A tool to anlyse mainframe codebases",
+      "status": "off",
+      "tags": [
+        "c"
+      ],
+      "link": "https://github.com/Nyuu-s/LegacySearchEngine",
+      "updated": "2025-07-27"
+    }
+  ]
+}

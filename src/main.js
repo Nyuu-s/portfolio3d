@@ -55,17 +55,10 @@ const worlds = {
     const space = await createSpace({
       canvas,
       onProgress: setProgress,
-      onOpen: (id) => navigate(`/projects/${id}`),
+      onOpen: (slug) => navigate(`/projects/${slug}`),
       onArrival: () => setFlying(false),
     })
-    grid = createGrid((projects, columns) => {
-      // Not while space is only being prepared: the mouse is still in the room
-      if (worldOf(currentRoute()) === 'space') stage.resetHover()
-      space.setProjects(projects, columns)
-    })
-    const resizeGrid = () => grid.resize(app.clientWidth, app.clientHeight)
-    window.addEventListener('resize', resizeGrid)
-    resizeGrid()
+    grid = createGrid(space.ring)
     grid.update()
     await stage.prepare(space)
     return space

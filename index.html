@@ -128,7 +128,11 @@
         <div id="grid-controls" class="text-white" hidden>
           <button id="previous-page" class="grid-arrow -translate-x-full" data-t-label="Projects.previous"><svg class="w-5 h-5"><use href="/icons.svg#previous" /></svg></button>
           <button id="next-page" class="grid-arrow" data-t-label="Projects.next"><svg class="w-5 h-5"><use href="/icons.svg#next" /></svg></button>
-          <div id="filters" class="fixed top-[84%] left-1/2 -translate-x-1/2 flex pointer-events-auto"></div>
+          <div class="fixed bottom-6 inset-x-0 flex flex-col items-center gap-1 px-4 text-center">
+            <p id="page-number" class="text-sm text-slate-400" aria-live="polite"></p>
+            <div id="families" class="flex flex-wrap justify-center gap-x-5 pointer-events-auto"></div>
+            <div id="tags" class="flex flex-wrap justify-center gap-x-4 min-h-[1.25rem] pointer-events-auto"></div>
+          </div>
         </div>
 
         <!-- One project, the list of projects without 3D, or the "not found" page -->

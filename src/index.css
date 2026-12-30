@@ -162,22 +162,45 @@
   /* PROJECTS */
   .grid-arrow {
     @apply fixed top-1/2 p-2 pointer-events-auto;
-    /* Beside the grid, see fitCamera() in scene/space.js */
-    left: calc(50% + min(42vh, 41vw));
+    /* Outside of the ring, see fittingDistance() in scene/space.js */
+    left: calc(50% + min(66vh, 43vw));
+    transition: opacity 0.2s;
   }
 
   .grid-arrow:first-child {
-    left: calc(50% - min(42vh, 41vw));
+    left: calc(50% - min(66vh, 43vw));
   }
 
-  /* The texts of a project are one or more <div>, from the translations */
-  .project-text > div {
-    @apply ml-5 my-2;
+  /* While the camera or the ring moves */
+  .grid-arrow:disabled {
+    opacity: 0.25;
   }
 
-  .project img,
-  .project video,
-  .project iframe {
-    @apply mx-auto my-5;
+  /* Text of a project, made from its README by scripts/sync.mjs */
+  .project-text {
+    @apply leading-relaxed;
   }
+
+  .project-text h2 { @apply mt-10 mb-3 text-2xl font-bold; }
+  .project-text h3 { @apply mt-8 mb-2 text-xl font-bold; }
+  .project-text h4 { @apply mt-6 mb-2 text-lg font-semibold; }
+  .project-text :is(h5, h6) { @apply mt-4 mb-1 font-semibold; }
+  .project-text p { @apply my-4; }
+  .project-text ul { @apply my-4 pl-6 list-disc; }
+  .project-text ol { @apply my-4 pl-6 list-decimal; }
+  .project-text a { @apply text-sky-400 underline hover:text-blue-500 break-words; }
+  .project-text blockquote { @apply my-4 border-l-4 border-gray-600 pl-4 text-gray-300; }
+  .project-text hr { @apply my-8 border-gray-700; }
+  .project-text code { @apply rounded bg-gray-800 px-1.5 py-0.5 text-[0.9em]; }
+  .project-text pre { @apply my-4 overflow-x-auto rounded-lg bg-gray-800 p-4 text-sm; }
+  .project-text pre code { @apply p-0; }
+  .project-text table { @apply my-4 block overflow-x-auto text-sm; }
+  .project-text :is(th, td) { @apply border border-gray-700 px-3 py-1.5 text-left; }
+  .project-text math[display="block"] { @apply my-4 overflow-x-auto; }
+
+  .project-text :is(img, video, iframe) { @apply block mx-auto my-6 max-w-full; }
+  .project-text :is(video, iframe) { @apply w-full; }
+  .project-text iframe { @apply aspect-video; }
+  .project-text img.half { @apply sm:w-3/4; }
+  .project-text img.full { @apply w-full; }
 }

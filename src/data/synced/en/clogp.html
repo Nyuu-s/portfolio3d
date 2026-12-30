@@ -1,0 +1,76 @@
+<p>C log plotting tool using raylib</p>
+<h2>plan</h2>
+<h2>Build tool</h2>
+<ul>
+<li>Use coib as build tool.</li>
+</ul>
+<h2>Platform layer</h2>
+<ul>
+<li>map_file() and unmap_file() : CreateFileMapping/MapViewOfFile for windows - mmap for linux</li>
+<li>a thread wrapper over win32 threads and pthreads, atomic progress counter and 'done' flag</li>
+</ul>
+<h2>Timestamp parser</h2>
+<ul>
+<li>Pattern tokens : %Y %m %d %H %M %S %f %b %s %%</li>
+<li>configurable str format</li>
+<li>convert dates to microsec + for time only format handle midnight rollover</li>
+</ul>
+<h2>Indexer</h2>
+<ul>
+<li>Scan for newlines using memchr (handle crlf)</li>
+<li>each line is either an 'event' (has a timestamp) or greyed out (doesnt). line_offset, event_line, timestamp and line_event will have -1 in that case.</li>
+<li>Detect backward timestamps if yes, stable sort the event and log how many moved.</li>
+<li>Compute elapsed_y = timestamp[i] - timestamp[0] and delta_prev[i]</li>
+<li>check performance before moving onto next step</li>
+</ul>
+<h2>Single file elpased view</h2>
+<ul>
+<li>Map X to the event index and Y to elapsed time.</li>
+<li>Implement view state, zoom(both axis and single axis) / pan on drag</li>
+<li>Draw axes: Event number on X, Time units on Y</li>
+<li>Per pixel column, draw a line from the first to the last event's Y. When there is at most one eventper pixel, draw segments plus dots</li>
+<li>use EnableEventWaiting() so the app stays idle until input (raylib)</li>
+</ul>
+<h2>Log view</h2>
+<ul>
+<li>A virtulized pane that draws only the visible rows from memory map, using monospace font</li>
+<li>Draw grey line dim and place them after the line that preceded them in the file. Expand tabs and support horizontal scrolling.</li>
+<li>Rows follow the time-sorted order and mark events that were moved by the sort</li>
+</ul>
+<h2>Linked selection, single file</h2>
+<ul>
+<li>Clicking a point scrolls the log view to its line and hightlight it, clicking an event line select its point, clicking a grey line does nothing.</li>
+<li>The delta panel shows dt_prev and dt_next for the selected event</li>
+</ul>
+<h2>Multiple files (up to 3 displayed)</h2>
+<ul>
+<li>Per file color , format preset, log pane, with panes side by side or stacked</li>
+<li>Loading uses drag and drop or tinyFileFialogs with progress bar to tell when its done indexing</li>
+<li>Hit testing finds the nearset point across all curves (bounded)</li>
+<li>the delta panel adds pairwise dt_prev dt_next and the gap  in elapsed time.</li>
+</ul>
+<h2>Delta view (not pane)</h2>
+<ul>
+<li>A toggle to plot Y as dt_prev , sharing X, selection and clicks with the elapsed view</li>
+<li>Use the maximum per pixel column so spikes stays visible when zoomed out</li>
+</ul>
+<h2>Multi selection</h2>
+<ul>
+<li>A selection bitset per file. ctrl+click toggles, Shift+click select ranges in the log view, shift+drag box select on the plot.</li>
+<li>Ctrl+c builds a --fileN\n followed by tha file's selected lines execluding greyed lines in sorted order.</li>
+<li>warn above a size cap then send the text with SetClipboardText.</li>
+</ul>
+<h2>Configuration</h2>
+<ul>
+<li>An editor for format preset shows a live parse preview against the file's first line</li>
+<li>an ini file storing presets, the last preset used for each file path and window layout</li>
+</ul>
+<h2>Polish</h2>
+<ul>
+<li>Edge case: Empty files, files with no event (no ts) , a format that matches nothing, a file over 4GB , invalid UTF8, very long lines.</li>
+<li>Package as a single binary per Platform</li>
+</ul>
+<h2>For later</h2>
+<ul>
+<li>Add option to let user rebase origin of the plot to some file offset, a per file line filter, and live tailing of growing files.</li>
+</ul>

@@ -1,14 +1,14 @@
 // Moves the index of the mp4 files (the "moov" part) to the start of the file, so that
 // browsers can play them before the end is downloaded. The image and sound are not re-encoded.
 //
-//   npm run videos
+//   npm run videos      also done by "npm run sync" when it copies a video
 //
 // Needs ffmpeg. Files that are already fine are skipped.
 import { spawnSync } from 'node:child_process'
 import { closeSync, openSync, readdirSync, readSync, renameSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 
-const ROOT = 'public/videos'
+const ROOT = 'public/synced/videos'
 
 // An mp4 is a list of boxes: [size: 4 bytes][name: 4 bytes][content]
 function isFastStart(file) {

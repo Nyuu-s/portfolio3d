@@ -116,7 +116,7 @@ export async function createRoom({ onProgress, onAim, onLaunch, onSky, onSkip })
   floor.rotation.x = -PI / 2
   floor.position.y = -2
   floor.receiveShadow = true
-  const version = createText(2, 1, [{ text: __APP_VERSION__, size: 0.4, color: 'black' }])
+  const version = createText(2, 1, [{ size: 0.4, parts: [{ text: __APP_VERSION__, color: 'black' }] }])
   version.position.set(2, 0, 0.01)
   floor.add(version)
   scene.add(floor)

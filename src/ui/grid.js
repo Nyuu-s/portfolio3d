@@ -1,70 +1,70 @@
-import { categories, projects } from '../data/projects'
+import { families, familyLabel, projects, tagColor, tagLabel, tags } from '../data/projects'
 import { $, html } from '../dom'
 import { t } from '../i18n'
 
-const ROWS = 3
+const PAGE_SIZE = 6
 
-// Which projects are in the grid: filter and page. The grid itself is drawn in scene/space.js,
-// this file only has the buttons around it.
-export function createGrid(onChange) {
-  let filter = '' // '', 'uni' or 'uni.m1'
-  let page = 0
-  let columns = 4
-  let pages = []
+// The buttons around the projects: filters and pages.
+// The projects themselves are drawn by the ring, see scene/ring.js
+export function createGrid(ring) {
+  let family = '' // the one whose tags are shown
+  let filter = '' // a tag, or nothing for all the projects
 
   function update() {
-    // 'uni' also has the projects of 'uni.m1'
-    const visible = projects.filter(({ category }) => !filter || category === filter || category.startsWith(`${filter}.`))
-    const size = columns * ROWS
-    pages = Array.from({ length: Math.ceil(visible.length / size) }, (_, i) => visible.slice(i * size, (i + 1) * size))
-    page = Math.min(page, pages.length - 1)
-
-    $('#previous-page').hidden = page <= 0
-    $('#next-page').hidden = page >= pages.length - 1
+    const visible = projects.filter((project) => !filter || project.tags.includes(filter))
+    const pages = []
+    for (let i = 0; i < visible.length; i += PAGE_SIZE) pages.push(visible.slice(i, i + PAGE_SIZE))
+    ring.setPages(pages)
     renderFilters()
-    onChange(pages[page] ?? [], columns)
-  }
-
-  function setFilter(category) {
-    // A second click on the same filter removes it
-    filter = filter === category ? '' : category
-    page = 0
-    update()
   }
 
   function renderFilters() {
-    const button = (category, label, className) => {
-      const el = html(`<button class="block text-left ${className} ${filter === category ? 'underline' : ''}" aria-pressed="${filter === category}">${t(`Projects.category.${label}`)}</button>`)
-      el.addEventListener('click', () => setFilter(category))
+    const button = (label, active, className, onClick) => {
+      const el = html(`<button class="${className} ${active ? 'underline' : ''}" aria-pressed="${active}">${label}</button>`)
+      el.addEventListener('click', onClick)
       return el
     }
 
-    $('#filters').replaceChildren(...Object.entries(categories)
-      .filter(([name]) => projects.some(({ category }) => category.split('.')[0] === name))
-      .map(([name, { color, sub }]) => {
-        const group = html('<div class="mx-2"></div>')
-        group.append(button(name, `${name}.default`, 'text-lg'))
-        if (filter.split('.')[0] === name)
-          group.append(...sub.map((subName) => {
-            const el = button(`${name}.${subName}`, `${name}.${subName}`, 'text-xs')
-            el.style.color = color
-            return el
-          }))
-        return group
+    $('#families').replaceChildren(...Object.keys(families).map((name) =>
+      button(familyLabel(name), family === name, 'text-lg', () => {
+        // Closing the tags also removes the filter
+        family = family === name ? '' : name
+        const wasFiltered = Boolean(filter)
+        filter = ''
+        if (wasFiltered) ring.goToFirstPage()
+        update()
+      })))
+
+    $('#tags').replaceChildren(...Object.keys(tags)
+      .filter((tag) => tags[tag].family === family && projects.some((project) => project.tags.includes(tag)))
+      .map((tag) => {
+        const el = button(tagLabel(tag), filter === tag, 'text-sm', () => {
+          filter = filter === tag ? '' : tag
+          ring.goToFirstPage()
+          update()
+        })
+        el.style.color = tagColor(tag)
+        return el
       }))
   }
 
-  $('#previous-page').addEventListener('click', () => { page--; update() })
-  $('#next-page').addEventListener('click', () => { page++; update() })
+  const previous = $('#previous-page')
+  const next = $('#next-page')
+  previous.addEventListener('click', () => ring.turn(-1))
+  next.addEventListener('click', () => ring.turn(1))
+  window.addEventListener('keydown', ({ key }) => {
+    if ($('#grid-controls').hidden) return
+    if (key === 'ArrowLeft') ring.turn(-1)
+    if (key === 'ArrowRight') ring.turn(1)
+  })
 
-  return {
-    update,
-    // 2 columns when the screen is higher than wide
-    resize(width, height) {
-      const newColumns = width / height < 0.8 ? 2 : 4
-      if (newColumns === columns) return
-      columns = newColumns
-      update()
-    },
+  // Called by the ring: page in front of the camera, number of pages, and if something is moving
+  ring.onChange = ({ page, count, moving }) => {
+    previous.hidden = page <= 0
+    next.hidden = page >= count - 1
+    previous.disabled = next.disabled = moving
+    $('#page-number').textContent = count > 1 ? t('Projects.page', { page: page + 1, count }) : ''
   }
+
+  return { update }
 }
