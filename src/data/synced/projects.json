@@ -120,7 +120,8 @@
         "cli"
       ],
       "link": "https://github.com/Nyuu-s/remiut",
-      "updated": "2026-11-24"
+      "updated": "2026-11-24",
+      "image": "/synced/images/command.webp"
     },
     {
       "slug": "coib",
@@ -132,7 +133,8 @@
         "cli"
       ],
       "link": "https://github.com/Nyuu-s/coib",
-      "updated": "2026-11-23"
+      "updated": "2026-11-23",
+      "image": "/synced/images/command.webp"
     },
     {
       "slug": "jedlex",
@@ -192,7 +194,8 @@
         "game"
       ],
       "link": "https://github.com/Nyuu-s/ULearning1",
-      "updated": "2023-01-28"
+      "updated": "2023-01-28",
+      "image": "/synced/images/ULearning1_mini.webp"
     },
     {
       "slug": "snow-temple-run",
@@ -206,7 +209,8 @@
         "uni"
       ],
       "link": "https://github.com/fds-napolitain/m2-temple-run",
-      "updated": "2022-05-08"
+      "updated": "2022-05-08",
+      "image": "/synced/images/SnowTempleRun.webp"
     },
     {
       "slug": "arpa",
@@ -219,7 +223,8 @@
         "uni"
       ],
       "link": "https://github.com/fds-napolitain/m2-projet-ar",
-      "updated": "2022-05-24"
+      "updated": "2022-05-24",
+      "image": "/synced/images/arpa.webp"
     },
     {
       "slug": "anime-list",
@@ -231,7 +236,8 @@
         "gui"
       ],
       "link": "https://github.com/Nyuu-s/animelistReact",
-      "updated": "2022-09-05"
+      "updated": "2022-09-05",
+      "image": "/synced/images/animelist.webp"
     },
     {
       "slug": "opengl-base",
@@ -244,7 +250,8 @@
         "opengl"
       ],
       "link": "https://github.com/Nyuu-s/OpenGl_base",
-      "updated": "2021-08-09"
+      "updated": "2021-08-09",
+      "image": "/synced/images/openglbase.webp"
     },
     {
       "slug": "inpainting",
@@ -258,7 +265,8 @@
         "uni"
       ],
       "link": "https://github.com/fds-napolitain/m1-image-inpainting",
-      "updated": "2021-10-14"
+      "updated": "2021-10-14",
+      "image": "/synced/images/inpaint.webp"
     },
     {
       "slug": "image-hdr",
@@ -271,7 +279,8 @@
         "uni"
       ],
       "link": "https://github.com/fds-napolitain/m2-image-hdr",
-      "updated": "2021-12-14"
+      "updated": "2021-12-14",
+      "image": "/synced/images/hdr.webp"
     },
     {
       "slug": "maze-algorithms",
@@ -283,7 +292,8 @@
         "web",
         "p5"
       ],
-      "link": "https://github.com/Nyuu-s/labyJs"
+      "link": "https://github.com/Nyuu-s/labyJs",
+      "image": "/synced/images/maze.webp"
     },
     {
       "slug": "accessible-cms",
@@ -293,7 +303,8 @@
       "tags": [
         "js",
         "web"
-      ]
+      ],
+      "image": "/synced/images/cms.webp"
     },
     {
       "slug": "portfolio-3d",
@@ -305,7 +316,8 @@
         "web"
       ],
       "link": "https://github.com/Nyuu-s/portfolio3d",
-      "updated": "2023-02-12"
+      "updated": "2023-02-12",
+      "image": "/synced/images/portfolio3d.webp"
     },
     {
       "slug": "s2c",
@@ -317,7 +329,8 @@
         "cli"
       ],
       "link": "https://github.com/Nyuu-s/s2c",
-      "updated": "2026-11-24"
+      "updated": "2026-11-24",
+      "image": "/synced/images/command.webp"
     },
     {
       "slug": "xmas-games",
@@ -340,7 +353,8 @@
         "cpp",
         "game"
       ],
-      "link": "https://github.com/Nyuu-s/Blaster"
+      "link": "https://github.com/Nyuu-s/Blaster",
+      "image": "/synced/images/UE.webp"
     },
     {
       "slug": "infectious-engine",
@@ -353,7 +367,8 @@
         "opengl"
       ],
       "link": "https://github.com/Nyuu-s/InfectiousEngine",
-      "updated": "2022-01-19"
+      "updated": "2022-01-19",
+      "image": "/synced/images/gameengine.webp"
     },
     {
       "slug": "swapandjump",

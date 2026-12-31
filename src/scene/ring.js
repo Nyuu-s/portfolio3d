@@ -1,12 +1,9 @@
 import gsap from 'gsap'
 import * as THREE from 'three'
-import { projectTexts, tagColor, tagLabel, tags } from '../data/projects'
-import { createText, disposeText } from './text'
+import { createCard } from './card'
 
 const DISTANCE = 10 // between the center of the earth and the pages
-const CARD = { width: 3, height: 2, stepX: 3.5, stepY: 2.5 }
-const CARD_COLOR = [15 / 255, 15 / 255, 15 / 255]
-const CARD_HOVER_COLOR = [0, 0.2, 0]
+const STEP = { x: 3.6, y: 2.65 } // between the centers of two cards
 const QUARTER = Math.PI / 2
 const TURN_DURATION = 1.3
 
@@ -37,7 +34,7 @@ export function createRing({ camera, onOpen, onTurn }) {
     onChange: () => {},
     get side() { return side },
     // With some space for the arrows
-    get width() { return columns === 2 ? 9.4 : 13 },
+    get width() { return columns === 2 ? 9.6 : 13.4 },
     frontCards: () => panes.get(side)?.cards ?? [],
     otherPanes: () => [...panes.entries()].filter(([key]) => key !== side).map(([, pane]) => pane.group),
 
@@ -202,9 +199,7 @@ export function createRing({ camera, onOpen, onTurn }) {
     gsap.killTweensOf(paneGroup.scale)
     for (const card of paneGroup.children) {
       gsap.killTweensOf([card.position, card.rotation, card.scale])
-      disposeText(card.children[0])
-      card.geometry.dispose()
-      card.material.dispose()
+      card.userData.dispose()
     }
     paneGroup.clear()
     paneGroup.removeFromParent()
@@ -222,7 +217,7 @@ export function createRing({ camera, onOpen, onTurn }) {
       // With 3 columns, the outer ones are turned around the earth
       const curve = columns === 3 ? column - 1 : 0
       const card = createCard(project)
-      card.position.set((column - (columns - 1) / 2) * CARD.stepX, ((rows - 1) / 2 - row) * CARD.stepY, DISTANCE - 0.6 * Math.abs(curve))
+      card.position.set((column - (columns - 1) / 2) * STEP.x, ((rows - 1) / 2 - row) * STEP.y, DISTANCE - 0.6 * Math.abs(curve))
       card.rotation.y = curve * 0.35
       paneGroup.add(card)
       return createClickable(card, project)
@@ -236,7 +231,7 @@ export function createRing({ camera, onOpen, onTurn }) {
     return {
       object: card,
       enter() {
-        card.material.color.setRGB(...CARD_HOVER_COLOR)
+        card.userData.setHover(true)
         gsap.killTweensOf(card.rotation)
         gsap.to(card.position, { z: home.z + 0.5, overwrite: true })
       },
@@ -248,7 +243,7 @@ export function createRing({ camera, onOpen, onTurn }) {
         card.rotation.y = home.rotationY + (local.x - card.position.x) * 0.1
       },
       leave() {
-        card.material.color.setRGB(...CARD_COLOR)
+        card.userData.setHover(false)
         gsap.to(card.position, { z: home.z, overwrite: true })
         gsap.to(card.rotation, { x: 0, y: home.rotationY, overwrite: true })
       },
@@ -257,24 +252,4 @@ export function createRing({ camera, onOpen, onTurn }) {
   }
 
   return ring
-}
-
-function createCard(project) {
-  const card = new THREE.Mesh(
-    new THREE.PlaneGeometry(CARD.width, CARD.height),
-    new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, color: new THREE.Color(...CARD_COLOR) }),
-  )
-  // Languages and types only, the other tags are on the page of the project
-  const mainTags = project.tags.filter((tag) => ['language', 'kind'].includes(tags[tag].family))
-  const text = createText(CARD.width, CARD.height, [
-    { size: 0.36, parts: [{ text: projectTexts(project).title, color: '#bbb' }] },
-    { size: 0.24, parts: mainTags.map((tag, i) => ({ text: (i ? '   ' : '') + tagLabel(tag), color: tagColor(tag) })) },
-  ])
-  text.position.z = 0.05
-  // Also readable from the other side of the earth
-  const backText = text.clone()
-  backText.position.z = -0.05
-  backText.rotation.y = Math.PI
-  card.add(text, backText)
-  return card
 }

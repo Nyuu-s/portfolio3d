@@ -163,12 +163,12 @@
   .grid-arrow {
     @apply fixed top-1/2 p-2 pointer-events-auto;
     /* Outside of the ring, see fittingDistance() in scene/space.js */
-    left: calc(50% + min(66vh, 43vw));
+    left: calc(50% + min(76vh, 43vw));
     transition: opacity 0.2s;
   }
 
   .grid-arrow:first-child {
-    left: calc(50% - min(66vh, 43vw));
+    left: calc(50% - min(76vh, 43vw));
   }
 
   /* While the camera or the ring moves */

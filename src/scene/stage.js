@@ -18,11 +18,13 @@ export function createStage({ container, canvas, surfaces }) {
   const timer = new THREE.Timer()
   timer.connect(document) // no big jump when coming back to the tab
   let world
+  const preparedWorlds = new Set()
 
   function resize() {
     const { clientWidth: width, clientHeight: height } = container
     renderer.setSize(width, height, false)
-    world?.resize(width, height)
+    // Also the hidden one: the rocket flies to it before we see it
+    for (const preparedWorld of preparedWorlds) preparedWorld.resize(width, height)
   }
   window.addEventListener('resize', resize)
 
@@ -83,7 +85,10 @@ export function createStage({ container, canvas, surfaces }) {
 
   return {
     // Sends everything to the graphics card, to avoid a freeze when the world appears
-    async prepare({ scene, camera }) {
+    async prepare(newWorld) {
+      const { scene, camera } = newWorld
+      preparedWorlds.add(newWorld)
+      newWorld.resize(container.clientWidth, container.clientHeight)
       scene.traverse(({ material }) => {
         if (!material) return
         const textures = [...Object.values(material), ...Object.values(material.uniforms ?? {}).map(({ value }) => value)]

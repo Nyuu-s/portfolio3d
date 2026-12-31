@@ -11,6 +11,7 @@ import earthVertexShader from './shaders/earthVertex'
 import starsFragmentShader from './shaders/starsFragment'
 import starsVertexShader from './shaders/starsVertex'
 import { sunFragment, sunVertex } from './shaders/sun'
+import { updateCards } from './card'
 import { createRing } from './ring'
 import { createRocket, ROCKET_ON_SCREEN, SPACE_LIGHT } from './rocket'
 
@@ -77,7 +78,7 @@ export async function createSpace({ canvas, onProgress, onOpen, onArrival }) {
     sun.position.set(-1.5, 7, 3)
     scene.add(object, ambient, sun)
 
-    const DISTANCE = 12 // from the camera, in front of the projects
+    const DISTANCE = 9 // from the camera, in front of the projects
     const z = fittingDistance()
     const size = ROCKET_ON_SCREEN * 2 * DISTANCE * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
     object.scale.setScalar(size)
@@ -143,7 +144,7 @@ export async function createSpace({ canvas, onProgress, onOpen, onArrival }) {
   // Further on narrow screens, until a page of projects fits
   function fittingDistance() {
     const halfFov = THREE.MathUtils.degToRad(camera.fov / 2)
-    return Math.max(25, 10 + ring.width / 2 / (Math.tan(halfFov) * aspect))
+    return Math.max(22, 10 + ring.width / 2 / (Math.tan(halfFov) * aspect))
   }
 
   // Goes in front of a side of the earth, turning around it by the shortest way
@@ -222,6 +223,7 @@ export async function createSpace({ canvas, onProgress, onOpen, onArrival }) {
 
     update(delta) {
       earth.update(delta)
+      updateCards(delta)
       stars.material.uniforms.time.value += delta
       if (flight) return flight.update(delta)
       controls.update()

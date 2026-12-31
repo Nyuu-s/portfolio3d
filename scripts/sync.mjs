@@ -7,7 +7,7 @@
 //   src/data/synced/projects.json      list of projects, tags and statuses
 //   src/data/synced/media.json         version of each image and video, to copy only the new ones
 //   src/data/synced/en, fr/*.html      text of each project, from its README
-//   public/synced/                     only the images and videos used by these texts
+//   public/synced/                     only the images and videos used by the cards and the texts
 //
 // portfolio2d is only in english. The french texts are here: src/data/fr.json and src/data/fr/<slug>.md
 import { execFileSync, spawnSync } from 'node:child_process'
@@ -95,14 +95,15 @@ const list = {
   // Same order as portfolio2d: the current ones first, then by status
   projects: rawProjects
     .toSorted((a, b) => Boolean(b.focus) - Boolean(a.focus) || rawStatuses[a.status].order - rawStatuses[b.status].order)
-    .map(({ slug, title, summary, status, tags, repo, updated }) => ({
+    .map(({ slug, title, summary, status, tags, repo, updated, image }) => ({
       slug, title, summary: summary.trim(), status, tags: tags.toSorted(compareTags), link: githubUrl(repo) ?? undefined, updated,
+      image: image && `/synced/images/${image}`,
     })),
 }
 
 // ---------- 3. texts: markdown -> html ----------
 
-const media = new Set() // files of src/assets used by the texts
+const media = new Set() // files of src/assets used by the cards and the texts
 
 function setElement(node, tagName, properties, children = []) {
   Object.assign(node, { tagName, properties, children })
@@ -159,6 +160,13 @@ const render = (markdown, name) => unified()
 
 // Some READMEs only repeat the summary, which is already on the page
 const isOnlySummary = (html, summary) => html.replace(/<[^>]+>/g, '').trim() === summary.trim()
+
+for (const { slug, image } of rawProjects) {
+  if (!image) continue
+  const file = `images/${image}`
+  media.add(file)
+  if (!hasAsset(file)) warnings.push(`${slug}: ${image} doesn't exist in portfolio2d`)
+}
 
 const pages = new Map() // 'en/coib.html' -> html
 for (const { slug, summary } of list.projects) {

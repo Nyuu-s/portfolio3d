@@ -8,9 +8,9 @@ const errors = []
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const filesOf = (folder, extension) => readdirSync(folder, { recursive: true }).filter((name) => name.endsWith(extension)).map((name) => join(folder, name))
 
-// FILES: every '/something.ext' written in the code and in the texts of the projects
+// FILES: every '/something.ext' written in the code and in the projects
 const paths = new Map() // path -> where it is used
-for (const file of ['index.html', ...filesOf('src', '.js'), ...filesOf('src/data/synced', '.html')])
+for (const file of ['index.html', ...filesOf('src', '.js'), ...filesOf('src/data/synced', '.html'), 'src/data/synced/projects.json'])
   for (const [, path] of readFileSync(file, 'utf8').matchAll(/["'`](\/[\w./-]+\.\w+)(?:#[\w-]+)?["'`]/g))
     if (!path.startsWith('/src/')) paths.set(path, file)
 

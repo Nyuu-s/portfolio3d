@@ -47,9 +47,3 @@ export function createText(width, height, lines) {
     }),
   )
 }
-
-export function disposeText(mesh) {
-  mesh.geometry.dispose()
-  mesh.material.map.dispose()
-  mesh.material.dispose()
-}
