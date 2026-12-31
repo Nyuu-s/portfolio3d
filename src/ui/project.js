@@ -37,9 +37,23 @@ export function renderProject(slug) {
     loadVideosOnScroll(container)
     if (text.lang !== get('lang'))
       container.before(html(`<p class="mt-8 text-sm text-slate-400">${t('Projects.englishOnly')}</p>`))
-  }).catch(console.error)
+  }).catch((error) => {
+    console.error(error)
+    showLoadError($('.project-text', page))
+  })
 
   return page
+}
+
+// Without internet, or when the site was updated after the page was opened: the old files are not there anymore
+function showLoadError(container) {
+  const message = html(`
+    <div class="text-center text-slate-300">
+      <p>${t('Projects.loadError')}</p>
+      <button class="text-sky-400 underline hover:text-blue-500">${t('Projects.reload')}</button>
+    </div>`)
+  $('button', message).addEventListener('click', () => location.reload())
+  container.replaceChildren(message)
 }
 
 // Browsers download a good part of each video to show its first image: only do it for the ones we get close to

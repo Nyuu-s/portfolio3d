@@ -44,7 +44,9 @@
         "lang": "Technologies: ",
         "status": "Status:",
         "page": "Page {{page}} of {{count}}",
-        "englishOnly": "This text is only available in English."
+        "englishOnly": "This text is only available in English.",
+        "loadError": "The text of this project could not be loaded.",
+        "reload": "Reload the page"
       }
     }
   },
@@ -93,7 +95,9 @@
         "lang": "Technologies: ",
         "status": "Statut :",
         "page": "Page {{page}} sur {{count}}",
-        "englishOnly": "Ce texte n'est disponible qu'en anglais."
+        "englishOnly": "Ce texte n'est disponible qu'en anglais.",
+        "loadError": "Le texte de ce projet n'a pas pu être chargé.",
+        "reload": "Recharger la page"
       }
     }
   }
