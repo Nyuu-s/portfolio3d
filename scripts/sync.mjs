@@ -44,9 +44,11 @@ const git = (...args) => execFileSync('git', ['-C', source, ...args], { stdio: [
 
 if (!folder) {
   console.log(`Reading ${REPO}`)
-  // Without the content of the files: only the ones we need are downloaded after
+  // Without the content of the files: only the ones we need are downloaded after. They are chosen with
+  // sparse-checkout, which asks for all of them at once ("git checkout -- <files>" asks for them one by one).
   execFileSync('git', ['clone', '--quiet', '--depth', '1', '--filter=blob:none', '--no-checkout', REPO, source], { stdio: 'inherit' })
-  git('checkout', '--quiet', 'HEAD', '--', 'src/data', 'src/assets/status.json', 'tailwind.config.cjs')
+  git('sparse-checkout', 'set', '--no-cone', '/src/data/', '/src/assets/status.json', '/tailwind.config.cjs')
+  git('checkout', '--quiet')
 } else if (!existsSync(join(source, 'src/data/projects.json'))) {
   console.error(`${source} is not portfolio2d: there is no src/data/projects.json in it`)
   process.exit(1)
@@ -218,7 +220,7 @@ writeFileSync(`${DATA}/media.json`, `${JSON.stringify(versions, null, 2)}\n`)
 
 const toCopy = Object.keys(versions).filter((file) => versions[file] !== oldVersions[file] || !existsSync(join(MEDIA, file)))
 if (toCopy.length > 0) {
-  if (!folder) git('checkout', '--quiet', 'HEAD', '--', ...toCopy.map((file) => `src/assets/${file}`))
+  if (!folder) git('sparse-checkout', 'add', ...toCopy.map((file) => `/src/assets/${file}`))
   for (const file of toCopy) {
     mkdirSync(dirname(join(MEDIA, file)), { recursive: true })
     copyFileSync(join(source, 'src/assets', file), join(MEDIA, file))
