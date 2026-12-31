@@ -48,7 +48,7 @@ english. The sync tells which ones to check when the english text changed.
 | `src/main.js` | entry point: what to show for each address |
 | `src/scene/stage.js` | renderer, animation loop, mouse on 3D objects |
 | `src/scene/room.js` | the room and its interactions (rocket, cube, lamp) |
-| `src/scene/space.js` | the earth, the stars and the camera |
+| `src/scene/space.js` | the earth, the sun, the stars and the camera |
 | `src/scene/ring.js` | the 4 pages of projects around the earth |
 | `src/scene/rocket.js`, `exhaust.js` | the rocket of the flight, shared by the room and space, and its fire |
 | `src/ui` | the HTML parts: menu, scroll of the home page, filters and arrows, project pages, CV |

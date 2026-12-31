@@ -5,15 +5,18 @@ import cloudsFile from '../assets/textures/2k_earth_clouds.jpg'
 import dayFile from '../assets/textures/4k_earth_daymap.jpg'
 import nightFile from '../assets/textures/4k_earth_nightmap.jpg'
 import atmosFragmentShader from './shaders/atmosFragment'
-import atmosVertexShader from './shaders/atmosVertex'
-import fragmentShader from './shaders/fragment'
+import cloudsFragmentShader from './shaders/cloudsFragment'
+import earthFragmentShader from './shaders/earthFragment'
+import earthVertexShader from './shaders/earthVertex'
 import starsFragmentShader from './shaders/starsFragment'
 import starsVertexShader from './shaders/starsVertex'
-import vertexShader from './shaders/vertex'
+import { sunFragment, sunVertex } from './shaders/sun'
 import { createRing } from './ring'
 import { createRocket, ROCKET_ON_SCREEN, SPACE_LIGHT } from './rocket'
 
 const EARTH_ANGLE = -0.471239
+// From the earth. On the left of the first page of projects, so that we see both the day and the night.
+const SUN_DIRECTION = new THREE.Vector3(-1, 0.35, 0.3).normalize()
 const STARS = 5000
 
 // onProgress  part of the files already downloaded, from 0 to 1
@@ -31,7 +34,6 @@ export async function createSpace({ canvas, onProgress, onOpen, onArrival }) {
     }),
     document.fonts.load('16px RALEWAY'),
   ])
-  clouds.colorSpace = THREE.SRGBColorSpace
 
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(45, 1, 1, 10000)
@@ -48,7 +50,7 @@ export async function createSpace({ canvas, onProgress, onOpen, onArrival }) {
   const earth = createEarth({ day, night, clouds })
   const stars = createStars(STARS)
   const ring = createRing({ camera, onOpen, onTurn: (side) => lookAtSide(side) })
-  scene.add(earth.group, stars, ring.group)
+  scene.add(earth.group, createSun(), stars, ring.group)
 
   // Stars, then earth, then projects. Only the first time.
   let cardsReady = false
@@ -232,31 +234,19 @@ export async function createSpace({ canvas, onProgress, onOpen, onArrival }) {
 function createEarth({ day, night, clouds }) {
   const group = new THREE.Group()
 
-  const earth = new THREE.Mesh(
-    new THREE.SphereGeometry(5, 50, 50),
+  // The sun doesn't move: the earth turns, and brings the countries into the day or the night
+  const createLayer = (radius, fragmentShader, uniforms, options) => new THREE.Mesh(
+    new THREE.SphereGeometry(radius, 64, 64),
     new THREE.ShaderMaterial({
-      vertexShader,
+      vertexShader: earthVertexShader,
       fragmentShader,
-      uniforms: {
-        earthTexture: { value: day },
-        earthNightTexture: { value: night },
-        cam_pos: { value: new THREE.Vector3(0, 0, 10) },
-      },
+      uniforms: { sunDirection: { value: SUN_DIRECTION }, ...uniforms },
+      ...options,
     }),
   )
-  const cloudsMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(5.02, 50, 50),
-    new THREE.MeshBasicMaterial({ map: clouds, opacity: 0.4, transparent: true }),
-  )
-  const atmosphere = new THREE.Mesh(
-    new THREE.SphereGeometry(5.3, 50, 50),
-    new THREE.ShaderMaterial({
-      vertexShader: atmosVertexShader,
-      fragmentShader: atmosFragmentShader,
-      blending: THREE.AdditiveBlending,
-      side: THREE.BackSide,
-    }),
-  )
+  const earth = createLayer(5, earthFragmentShader, { dayTexture: { value: day }, nightTexture: { value: night } })
+  const cloudsMesh = createLayer(5.03, cloudsFragmentShader, { cloudsTexture: { value: clouds } }, { transparent: true })
+  const atmosphere = createLayer(5.3, atmosFragmentShader, {}, { blending: THREE.AdditiveBlending, side: THREE.BackSide })
   earth.rotation.z = EARTH_ANGLE
   cloudsMesh.rotation.z = EARTH_ANGLE
   group.add(earth, cloudsMesh, atmosphere)
@@ -268,6 +258,22 @@ function createEarth({ day, night, clouds }) {
       cloudsMesh.rotateY(0.018 * delta)
     },
   }
+}
+
+function createSun() {
+  const sun = new THREE.Mesh(
+    new THREE.PlaneGeometry(150, 150),
+    new THREE.ShaderMaterial({
+      vertexShader: sunVertex,
+      fragmentShader: sunFragment,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      transparent: true,
+    }),
+  )
+  sun.position.copy(SUN_DIRECTION).multiplyScalar(250)
+  sun.lookAt(0, 0, 0)
+  return sun
 }
 
 // Points on a thick sphere far around the earth
