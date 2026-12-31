@@ -18,6 +18,7 @@ export function createCard(project) {
     pictureScale: { value: new THREE.Vector2(1, 1) },
     pictureHeight: { value: PICTURE_HEIGHT / CARD.height },
     pictureOpacity: { value: 0 },
+    tint: { value: project.image ? 1 : 0 },
     texts: { value: drawTexts(project) },
     hover: { value: 0 },
     offset: { value: random(project.slug)() },
@@ -55,47 +56,44 @@ export function createCard(project) {
 const pictures = new Map() // address or slug -> promise of a texture
 const loader = new THREE.TextureLoader()
 
-function loadPicture({ slug, image }) {
+function loadPicture(project) {
+  const { slug, image } = project
   const key = image ?? slug
   if (!pictures.has(key)) {
-    const drawing = () => new THREE.CanvasTexture(drawConstellation(slug))
+    const drawing = () => new THREE.CanvasTexture(drawNebula(project))
     pictures.set(key, image ? loader.loadAsync(image).catch(drawing) : Promise.resolve(drawing()))
   }
   return pictures.get(key)
 }
 
-// For the projects without a picture: a few stars linked together, always the same for a project
-function drawConstellation(slug) {
-  const canvas = createCanvas(640, 350)
+// For the projects without a picture: a nebula in the color of the language, always the same for a project
+const LANGUAGE_COLORS = { c: '#a8b9cc', cpp: '#659ad2', cs: '#a179dc', python: '#ffd43b', js: '#f7df1e', ts: '#3178c6' }
+
+function drawNebula({ slug, tags: projectTags }) {
+  const [width, height] = [768, 420]
+  const canvas = createCanvas(width, height)
   const ctx = canvas.getContext('2d')
   const next = random(slug)
+  const language = projectTags.find((tag) => tag in LANGUAGE_COLORS)
 
-  ctx.fillStyle = '#06101f'
-  ctx.fillRect(0, 0, 640, 350)
-  const [x, y] = [100 + next() * 440, 40 + next() * 160]
-  const nebula = ctx.createRadialGradient(x, y, 0, x, y, 330)
-  nebula.addColorStop(0, `hsl(${190 + next() * 110} 70% 38%)`)
-  nebula.addColorStop(1, 'transparent')
-  ctx.fillStyle = nebula
-  ctx.fillRect(0, 0, 640, 350)
-
-  ctx.fillStyle = 'white'
-  const star = (x, y, radius) => { ctx.beginPath(); ctx.arc(x, y, radius, 0, 2 * Math.PI); ctx.fill() }
-  for (let i = 0; i < 70; i++) {
-    ctx.globalAlpha = 0.2 + 0.5 * next()
-    star(next() * 640, next() * 350, 0.5 + next())
+  ctx.fillStyle = '#0b1026'
+  ctx.fillRect(0, 0, width, height)
+  for (const color of ['#6366f1', LANGUAGE_COLORS[language] ?? LIGHT, '#6366f1', LANGUAGE_COLORS[language] ?? LIGHT]) {
+    const [x, y, radius] = [next() * width, next() * height * 0.7, 180 + next() * 260]
+    const cloud = ctx.createRadialGradient(x, y, 0, x, y, radius)
+    cloud.addColorStop(0, `${color}88`)
+    cloud.addColorStop(1, `${color}00`)
+    ctx.fillStyle = cloud
+    ctx.fillRect(0, 0, width, height)
   }
 
-  const count = 6 + Math.floor(next() * 3)
-  const stars = Array.from({ length: count }, (_, i) => [70 + ((i + 0.2 + 0.6 * next()) * 500) / count, 35 + next() * 140])
-  ctx.globalAlpha = 0.6
-  ctx.strokeStyle = 'white'
-  ctx.lineWidth = 2
-  ctx.beginPath()
-  for (const [x, y] of stars) ctx.lineTo(x, y)
-  ctx.stroke()
-  ctx.globalAlpha = 1
-  for (const [x, y] of stars) star(x, y, 3.5 + 4 * next())
+  ctx.fillStyle = 'white'
+  for (let i = 0; i < 90; i++) {
+    ctx.globalAlpha = next()
+    ctx.beginPath()
+    ctx.arc(next() * width, next() * height, next() * 2.5, 0, 2 * Math.PI)
+    ctx.fill()
+  }
   return canvas
 }
 
