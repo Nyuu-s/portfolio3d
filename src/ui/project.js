@@ -34,11 +34,24 @@ export function renderProject(slug) {
     const container = $('.project-text', page)
     container.innerHTML = text.html
     container.lang = text.lang
+    loadVideosOnScroll(container)
     if (text.lang !== get('lang'))
       container.before(html(`<p class="mt-8 text-sm text-slate-400">${t('Projects.englishOnly')}</p>`))
   }).catch(console.error)
 
   return page
+}
+
+// Browsers download a good part of each video to show its first image: only do it for the ones we get close to
+function loadVideosOnScroll(container) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue
+      target.preload = 'metadata'
+      observer.unobserve(target)
+    }
+  })
+  container.querySelectorAll('video').forEach((video) => observer.observe(video))
 }
 
 // Replaces the 3D grid when WebGL is not available

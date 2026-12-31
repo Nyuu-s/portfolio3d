@@ -200,6 +200,7 @@
 
   .project-text :is(img, video, iframe) { @apply block mx-auto my-6 max-w-full; }
   .project-text :is(video, iframe) { @apply w-full; }
+  .project-text video { aspect-ratio: auto 16 / 9; } /* before it is loaded */
   .project-text iframe { @apply aspect-video; }
   .project-text img.half { @apply sm:w-3/4; }
   .project-text img.full { @apply w-full; }
