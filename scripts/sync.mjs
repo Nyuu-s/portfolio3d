@@ -137,7 +137,7 @@ function adaptToSite({ name }) {
         media.add(file)
       }
       const url = item.url ?? `/synced/${item.kind}s/${item.name}`
-      if (item.kind === 'video') setElement(node, 'video', { src: url, controls: true, loop: true, playsInline: true, preload: 'metadata' })
+      if (item.kind === 'video') setElement(node, 'video', { src: url, controls: true, loop: true, playsInline: true, preload: 'none' })
       else setElement(node, 'img', { src: url, alt: alt ?? '', loading: 'lazy', className: item.size ? [item.size] : undefined })
     }
   })
